@@ -62,7 +62,6 @@ export function Hub({ initialQuery, goTo, replayIntro, onQueryChange }) {
               <button type="button" className={`tile${section.motif ? ` tile--${section.motif}` : ''}`} style={themeVars(section.theme)} onClick={() => goTo(i, 0)}>
                 {section.motif === 'code' && <CodeBackdrop kind="tile" />}
                 {section.motif && section.motif !== 'code' && <TileArt motif={section.motif} />}
-                {!section.motif && <Shapes variant={i + 2} kind="tile" />}
                 <span className="tile__count">{countLabel(section.cards.length)}</span>
                 <span className="tile__title">{section.title}</span>
                 <span className="tile__blurb">{section.blurb}</span>

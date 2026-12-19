@@ -196,7 +196,6 @@ function LinksCard({ card, headingId, variant, motif, index }) {
             {card.body}
           </motion.p>
         )}
-        <Art variant={variant} card={card} motif={motif} />
       </div>
       <ul className="link-list">
         {links.map((link) => {
