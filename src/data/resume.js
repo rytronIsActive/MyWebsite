@@ -9,15 +9,20 @@
  *   toplist  a ranked "top 5" style list
  *   genres   groups of skills shown as chips
  *   stats    a grid of big numbers
- *   links    the final card: links plus a summary poster
+ *   links    the final card: links, CV download and a contact card
  *
- * Themes (see src/themes.js): ink, violet, lime, tangerine, pink, aqua, cream
+ * Colours: each section sets one `theme` (see src/themes.js: code, violet,
+ * tangerine, pink, lime) and its cards alternate between that colour's main
+ * and deep tones. A card can still set its own `theme` to override this.
+ * The About section also gets the code backdrop (`backdrop: 'code'`).
  *
  * Adding media to a feature card, e.g.
  *   media: [
  *     { type: 'image', src: 'media/gaiabot-1.jpg', alt: 'Detected strawberries' },
  *     { type: 'video', src: 'media/gaiabot-demo.mp4', poster: 'media/gaiabot-poster.jpg' },
+ *     { type: 'image', src: 'media/logo.jpg', alt: 'Logo', fit: 'contain' },
  *   ]
+ * A card with both media and a `stat` shows the stat as a sticker on the photos.
  * Put the files in /public/media. Paths are relative to the site root.
  */
 
@@ -28,9 +33,9 @@ export const profile = {
   location: 'Hong Kong',
   education: 'AI & Computer Science, University of Edinburgh',
   email: 'ryankwok991@gmail.com',
-  // Phone number is left off the public site on purpose (bots harvest them).
-  // To offer a CV download, put the PDF in /public and set e.g. 'PakHimKwok_CV.pdf'.
-  cvUrl: null,
+  // Phone number is left off the site's pages on purpose (bots harvest them).
+  // The CV download (public/PakHimKwok_CV.pdf) is linked from the Links card.
+  cvUrl: 'PakHimKwok_CV.pdf',
 };
 
 export const links = [
@@ -49,45 +54,30 @@ export const links = [
     url: 'mailto:ryankwok991@gmail.com',
     display: 'ryankwok991@gmail.com',
   },
-  {
-    label: 'Project: this website',
-    url: 'https://github.com/rytronIsActive/MyWebsite',
-    display: 'github.com/rytronIsActive/MyWebsite',
-  },
 ];
-
-export const summary = {
-  topLanguages: ['Java', 'Python', 'JavaScript', 'SQL', 'HTML & CSS'],
-  topProjects: ['Lumbosacral Radiograph', 'Eazy Store', 'AI Shoe Vendor', 'ProjectX', 'Robust 3D Occupancy'],
-  highlights: [
-    { value: 'Top 3.7%', label: 'ASTRI intern intake' },
-    { value: '2nd', label: 'of 200+ at ProjectX' },
-  ],
-};
 
 export const sections = [
   {
     id: 'about',
     title: 'About',
     blurb: 'Who I am and what I work with',
-    theme: 'violet',
+    theme: 'code',
+    backdrop: 'code',
     cards: [
       {
         type: 'feature',
         id: 'hello',
-        theme: 'violet',
         kicker: 'Meet',
         title: 'Pak Him (Ryan) Kwok',
         subtitle: 'Software engineer · Hong Kong',
         body:
           'I studied Artificial Intelligence and Computer Science at the University of Edinburgh, then moved into software consulting in Hong Kong. I build with Java and Spring Boot on the backend, React on the frontend, and PyTorch when the problem needs a model.',
         tags: ['Java', 'Spring Boot', 'React', 'PyTorch'],
-        stat: { value: '2026', label: 'unwrapped: my year so far' },
+        media: [{ type: 'image', src: 'media/about-ryan.jpg', alt: 'Ryan at lunch, smiling over a pizza' }],
       },
       {
         type: 'toplist',
         id: 'languages',
-        theme: 'pink',
         kicker: 'On repeat',
         title: 'Top languages',
         items: [
@@ -101,7 +91,6 @@ export const sections = [
       {
         type: 'genres',
         id: 'skills',
-        theme: 'lime',
         kicker: 'Top genres',
         title: 'What I work on',
         groups: [
@@ -115,9 +104,19 @@ export const sections = [
         ],
       },
       {
+        type: 'toplist',
+        id: 'certifications',
+        kicker: 'Certifications',
+        title: 'Certified',
+        items: [
+          { name: 'Azure AI Fundamentals', note: 'Microsoft' },
+          { name: 'Machine Learning with Python', note: 'IBM' },
+          { name: 'Data Science & Machine Learning', note: 'MIT' },
+        ],
+      },
+      {
         type: 'stats',
         id: 'numbers',
-        theme: 'ink',
         kicker: 'By the numbers',
         title: 'The short version',
         stats: [
@@ -133,12 +132,11 @@ export const sections = [
     id: 'university',
     title: 'University',
     blurb: 'Four years of AI & CS in Edinburgh',
-    theme: 'lime',
+    theme: 'violet',
     cards: [
       {
         type: 'feature',
         id: 'edinburgh',
-        theme: 'lime',
         kicker: '2021 – 2025',
         title: 'The University of Edinburgh',
         subtitle: 'BSc (Hons) Artificial Intelligence and Computer Science',
@@ -146,29 +144,37 @@ export const sections = [
         bullets: ['Second Class Honours, Division 1 (2:1)'],
         tags: ['Artificial Intelligence', 'Computer Science'],
         stat: { value: '4 yrs', label: 'in Scotland' },
+        media: [
+          { type: 'image', src: 'media/uni-old-college.jpg', alt: 'Ryan in the Old College quad, University of Edinburgh' },
+          { type: 'image', src: 'media/uni-edinburgh-skyline.jpg', alt: 'Edinburgh rooftops and a spire under a rainbow' },
+          { type: 'image', src: 'media/uni-edinburgh-night.jpg', alt: 'The Scott Monument lit up at night above an EDINBURGH sign' },
+        ],
+      },
+      {
+        type: 'feature',
+        id: 'uni-life',
+        kicker: 'What I did there',
+        title: 'Four years at Informatics',
+        subtitle: 'School of Informatics, University of Edinburgh',
+        body:
+          'I spent four years in Edinburgh learning how to build software and how to make machines learn. Coursework covered object-oriented programming, algorithms and data structures, and software engineering practice. Outside lectures I built deep-learning projects in medical imaging, robotics and autonomous driving, and came home in the summer of 2024 to intern at ASTRI. I graduated in July 2025 with a 2:1.',
+        tags: ['PyTorch', 'Computer Vision', 'Object-Oriented Programming'],
+        stat: { value: '2:1', label: 'BSc (Hons), July 2025' },
+        media: [
+          { type: 'image', src: 'media/uni-informatics-graduation.jpg', alt: 'Ryan in his graduation gown at the School of Informatics' },
+          { type: 'image', src: 'media/uni-appleton-tower.jpg', alt: 'Ryan in his gown outside Appleton Tower' },
+          { type: 'image', src: 'media/uni-graduation-portrait.jpg', alt: 'Graduation portrait of Ryan holding his degree' },
+        ],
       },
       {
         type: 'toplist',
         id: 'courses',
-        theme: 'aqua',
         kicker: 'Selected courses',
         title: 'Courses that stuck',
         items: [
           { name: 'Object-Oriented Programming' },
           { name: 'Software Engineering and Professional Practice' },
           { name: 'Introduction to Algorithms and Data Structures' },
-        ],
-      },
-      {
-        type: 'toplist',
-        id: 'certifications',
-        theme: 'cream',
-        kicker: 'Certifications',
-        title: 'Certified',
-        items: [
-          { name: 'Azure AI Fundamentals', note: 'Microsoft' },
-          { name: 'Machine Learning with Python', note: 'IBM' },
-          { name: 'Data Science & Machine Learning', note: 'MIT' },
         ],
       },
     ],
@@ -182,7 +188,6 @@ export const sections = [
       {
         type: 'feature',
         id: 'guidemy',
-        theme: 'tangerine',
         kicker: '07/2026 – Present',
         title: 'Software Engineering Programme',
         subtitle: 'Guidemy Institute of Technology',
@@ -200,7 +205,6 @@ export const sections = [
       {
         type: 'feature',
         id: 'fdm',
-        theme: 'violet',
         kicker: '04/2026 – 06/2026',
         title: 'Software Consultant',
         subtitle: 'FDM Group',
@@ -212,12 +216,22 @@ export const sections = [
           'Co-developed an opportunity-matching MVP with HSBC using spec-driven development. It ranked candidates across 8 clean-power ecosystem categories and 15 approved pairings by geography, sector fit and weighted preferences, with an explainable rationale for each recommendation.',
         ],
         tags: ['Java', 'Multithreading', 'TDD', 'SQL', 'Bash', 'Unix', 'Spec-driven development'],
-        stat: { value: '15', label: 'approved pairings ranked across 8 clean-power categories, in an MVP co-built with HSBC' },
+        stat: { value: '15', label: 'approved pairings ranked' },
+        media: [
+          { type: 'image', src: 'media/fdm-hsbc-team.jpg', alt: 'The FDM and HSBC team in front of the event banners' },
+          {
+            type: 'video',
+            src: 'media/fdm-hsbc-mvp-demo.mp4',
+            poster: 'media/fdm-hsbc-mvp-demo-poster.jpg',
+            alt: 'Screen recording of the opportunity-matching MVP dashboard',
+          },
+          { type: 'image', src: 'media/fdm-hsbc-build-1.jpg', alt: 'Ryan coding the MVP while mentors look on' },
+          { type: 'image', src: 'media/fdm-hsbc-build-2.jpg', alt: 'The team reviewing the MVP at a desk' },
+        ],
       },
       {
         type: 'feature',
         id: 'wsd',
-        theme: 'aqua',
         kicker: '11/2025 – 02/2026',
         title: 'Technical Consultant',
         subtitle: 'WSD (formerly WallStreetDocs)',
@@ -230,12 +244,15 @@ export const sections = [
           'Managed change requests for Morgan Stanley Taiwan and served as the primary request handler for Barclays Taiwan, working with internal teams and senior banking stakeholders.',
         ],
         tags: ['PHP', 'Document automation', 'Requirements', 'Stakeholder management'],
-        stat: { value: '2', label: 'Taiwan banking desks supported: Morgan Stanley and Barclays' },
+        stat: { value: '2', label: 'Taiwan banking desks supported' },
+        media: [
+          { type: 'image', src: 'media/wsd-office.jpg', alt: 'The WSD office in Hong Kong' },
+          { type: 'image', src: 'media/wsd-logo.jpg', alt: 'WSD logo', fit: 'contain' },
+        ],
       },
       {
         type: 'feature',
         id: 'astri',
-        theme: 'pink',
         kicker: '06/2024 – 08/2024',
         title: 'Summer Intern',
         subtitle: 'ASTRI (Hong Kong Applied Science and Technology Research Institute)',
@@ -247,7 +264,14 @@ export const sections = [
           'Configured ROS/URDF and Isaac ROS Nvblox environments to explore voxel mapping, occupancy grids and mobile-robot navigation.',
         ],
         tags: ['LiDAR', '3D reconstruction', 'COLMAP', 'GLOMAP', '3D Gaussian Splatting', 'ROS', 'Isaac ROS Nvblox'],
-        stat: { prefix: 'Top', value: '3.7%', label: 'intake: 1 of 110 interns from 3,000+ applicants' },
+        stat: { prefix: 'Top', value: '3.7%', label: 'intern intake' },
+        media: [
+          { type: 'image', src: 'media/astri-team.jpg', alt: 'Ryan and fellow interns in front of the ASTRI sign' },
+          { type: 'image', src: 'media/astri-presentation.jpg', alt: 'A research presentation in an ASTRI lecture room' },
+          { type: 'image', src: 'media/astri-3d-reconstruction.jpg', alt: 'A 3D-reconstructed bunny model on screen' },
+          { type: 'image', src: 'media/astri-point-cloud.jpg', alt: 'A full-screen 3D scan viewer reflecting the interns' },
+          { type: 'image', src: 'media/astri-interns.jpg', alt: 'ASTRI interns in matching T-shirts at a team bowling outing' },
+        ],
       },
     ],
   },
@@ -260,7 +284,6 @@ export const sections = [
       {
         type: 'toplist',
         id: 'top-projects',
-        theme: 'ink',
         kicker: 'Top projects',
         title: 'Six projects, one playlist',
         items: [
@@ -275,7 +298,6 @@ export const sections = [
       {
         type: 'feature',
         id: 'radiograph',
-        theme: 'aqua',
         kicker: 'Medical imaging',
         title: 'Lumbosacral Radiograph Project',
         bullets: [
@@ -290,7 +312,6 @@ export const sections = [
       {
         type: 'feature',
         id: 'eazy-store',
-        theme: 'tangerine',
         kicker: 'Web',
         title: 'Eazy Store',
         bullets: [
@@ -306,7 +327,6 @@ export const sections = [
       {
         type: 'feature',
         id: 'shoe-vendor',
-        theme: 'lime',
         kicker: 'LLM',
         title: 'AI Shoe Vendor',
         bullets: [
@@ -321,7 +341,6 @@ export const sections = [
       {
         type: 'feature',
         id: 'projectx',
-        theme: 'violet',
         kicker: 'Healthcare AI · 2nd place',
         title: 'ProjectX: Multimodal Cardiac Diagnosis',
         bullets: [
@@ -338,7 +357,6 @@ export const sections = [
       {
         type: 'feature',
         id: 'occupancy',
-        theme: 'pink',
         kicker: 'Autonomous driving',
         title: 'Robust 3D Occupancy Perception',
         bullets: [
@@ -355,7 +373,6 @@ export const sections = [
       {
         type: 'feature',
         id: 'gaiabot',
-        theme: 'cream',
         kicker: 'Robotics',
         title: 'GaiaBot: Strawberry-Harvesting Robot',
         bullets: [
@@ -374,15 +391,14 @@ export const sections = [
     id: 'links',
     title: 'Links',
     blurb: 'Where to find me',
-    theme: 'aqua',
+    theme: 'lime',
     cards: [
       {
         type: 'links',
         id: 'links',
-        theme: 'ink',
-        kicker: "That's a wrap",
+        kicker: 'Say hello',
         title: "Let's talk.",
-        body: 'Thanks for listening through. Here is where to find me.',
+        body: 'Thanks for reading. Here is where to find me.',
       },
     ],
   },

@@ -14,7 +14,7 @@ const sectionOptions = sections.map((section, sectionIndex) => ({
 
 /*
  * Page 2's "Type or search" box. Empty, the list shows the sections
- * (as in the sketch). Typing searches every card: try "PyTorch".
+ * (as in the sketch). Typing searches every card: try "Java".
  */
 export function SearchBox({ initialQuery = '', onSelect, onQueryChange }) {
   const [query, setQuery] = useState(initialQuery);
@@ -93,7 +93,7 @@ export function SearchBox({ initialQuery = '', onSelect, onQueryChange }) {
           role="combobox"
           autoComplete="off"
           spellCheck="false"
-          placeholder="Type or search, e.g. “PyTorch”"
+          placeholder="Search a skill, e.g. “Java”"
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"

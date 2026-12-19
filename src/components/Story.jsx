@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { sections } from '../data/resume.js';
-import { themeVars } from '../themes.js';
+import { cardTheme, themeVars } from '../themes.js';
 import { useCoarsePointer } from '../hooks/useCoarsePointer.js';
 import { CardBody } from './cards.jsx';
+import { CodeBackdrop } from './CodeBackdrop.jsx';
 import { ArrowLeft, ArrowRight, HomeIcon } from './Icons.jsx';
 import { cardVariants } from './variants.js';
 
@@ -107,7 +108,11 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
         : { small: null, main: 'Menu' };
 
   return (
-    <div className="screen story" style={themeVars(card.theme)}>
+    <div
+      className={`screen story${section.backdrop ? ` story--${section.backdrop}` : ''}`}
+      style={themeVars(cardTheme(section, c))}
+    >
+      {section.backdrop === 'code' && <CodeBackdrop />}
       <header className="story__header">
         <nav className="progress" aria-label={`${section.title}: cards`}>
           {section.cards.map((item, i) => (

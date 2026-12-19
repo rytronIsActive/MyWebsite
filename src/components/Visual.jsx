@@ -6,9 +6,10 @@ import { Shapes } from './Shapes.jsx';
 const SLIDE_MS = 4500;
 
 // The right-hand panel of a feature card: a slideshow when the card has
-// media, otherwise a big-number poster.
+// media (with the big number as a sticker, if there is one), otherwise a
+// big-number poster.
 export function Visual({ card, variant = 0 }) {
-  if (card.media?.length) return <Slideshow media={card.media} />;
+  if (card.media?.length) return <Slideshow media={card.media} stat={card.stat} />;
   if (card.stat) return <StatPoster stat={card.stat} variant={variant} />;
   return null;
 }
@@ -35,7 +36,20 @@ export function StatPoster({ stat, variant }) {
   );
 }
 
-function Slideshow({ media }) {
+function Sticker({ stat }) {
+  const spoken = [stat.prefix, stat.value, stat.label].filter(Boolean).join(' ');
+  return (
+    <p className="sticker">
+      <span className="sr-only">{spoken}</span>
+      <span aria-hidden="true">
+        <span className="sticker__value">{[stat.prefix, stat.value].filter(Boolean).join(' ')}</span>
+        <span className="sticker__label">{stat.label}</span>
+      </span>
+    </p>
+  );
+}
+
+function Slideshow({ media, stat }) {
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -67,12 +81,22 @@ function Slideshow({ media }) {
           transition={{ duration: 0.6 }}
         >
           {item.type === 'video' ? (
-            <video src={item.src} poster={item.poster} autoPlay muted loop playsInline aria-label={item.alt} />
+            <video
+              src={item.src}
+              poster={item.poster}
+              autoPlay={!reduced}
+              controls={Boolean(reduced)}
+              muted
+              loop
+              playsInline
+              aria-label={item.alt}
+            />
           ) : (
-            <img src={item.src} alt={item.alt ?? ''} loading="lazy" />
+            <img src={item.src} alt={item.alt ?? ''} loading="lazy" data-fit={item.fit} />
           )}
         </motion.div>
       </AnimatePresence>
+      {stat && <Sticker stat={stat} />}
       {count > 1 && (
         <div className="slideshow__dots">
           {media.map((m, i) => (

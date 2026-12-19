@@ -1,9 +1,10 @@
 import { motion } from 'motion/react';
 import { profile, sections } from '../data/resume.js';
 import { themeVars } from '../themes.js';
-import { PlayIcon } from './Icons.jsx';
+import { DownloadIcon, PlayIcon } from './Icons.jsx';
 import { SearchBox } from './SearchBox.jsx';
 import { Shapes } from './Shapes.jsx';
+import { CodeBackdrop } from './CodeBackdrop.jsx';
 import { rise } from './variants.js';
 
 const stagger = { enter: {}, center: { transition: { staggerChildren: 0.07 } } };
@@ -19,14 +20,21 @@ export function Hub({ initialQuery, goTo, replayIntro, onQueryChange }) {
       <Shapes variant={1} kind="hub" />
       <header className="hub__top">
         <span className="wordmark">{profile.name}</span>
-        <button type="button" className="link-btn" onClick={replayIntro}>
-          Replay intro
-        </button>
+        <div className="hub__links">
+          {profile.cvUrl && (
+            <a className="btn btn--small" href={profile.cvUrl} download>
+              <DownloadIcon /> Download CV
+            </a>
+          )}
+          <button type="button" className="link-btn" onClick={replayIntro}>
+            Replay intro
+          </button>
+        </div>
       </header>
 
       <motion.main className="hub__inner" variants={stagger} initial="enter" animate="center">
         <motion.p variants={rise} className="kicker">
-          2026, unwrapped
+          {profile.role} · {profile.location}
         </motion.p>
         <motion.h1 variants={rise} className="hub__title">
           What do you want to know <em>about me?</em>
@@ -51,7 +59,7 @@ export function Hub({ initialQuery, goTo, replayIntro, onQueryChange }) {
           {sections.map((section, i) => (
             <li key={section.id}>
               <button type="button" className="tile" style={themeVars(section.theme)} onClick={() => goTo(i, 0)}>
-                <Shapes variant={i + 2} kind="tile" />
+                {section.backdrop === 'code' ? <CodeBackdrop kind="tile" /> : <Shapes variant={i + 2} kind="tile" />}
                 <span className="tile__count">{countLabel(section.cards.length)}</span>
                 <span className="tile__title">{section.title}</span>
                 <span className="tile__blurb">{section.blurb}</span>

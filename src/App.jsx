@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { MotionConfig } from 'motion/react';
 import { sections } from './data/resume.js';
-import { themes } from './themes.js';
+import { cardTheme, themes } from './themes.js';
 import { useHashRoute } from './hooks/useHashRoute.js';
 import { Intro } from './components/Intro.jsx';
 import { Hub } from './components/Hub.jsx';
@@ -59,10 +59,10 @@ export default function App() {
   const card = position ? sections[position.s].cards[position.c] : null;
   useEffect(() => {
     const name = 'Ryan Kwok';
-    document.title = card ? `${card.title} · ${name}` : route.view === 'hub' ? `Explore · ${name}` : `${name} · 2026, unwrapped`;
-    const color = themes[card?.theme ?? 'ink'].bg;
+    document.title = card ? `${card.title} · ${name}` : route.view === 'hub' ? `Explore · ${name}` : `${name} · Software engineer`;
+    const color = themes[position ? cardTheme(sections[position.s], position.c) : 'ink'].bg;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
-  }, [card, route.view]);
+  }, [card, position, route.view]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
