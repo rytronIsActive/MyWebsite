@@ -56,13 +56,15 @@ function Slideshow({ media, stat }) {
   const [paused, setPaused] = useState(false);
   const count = media.length;
 
+  const item = media[index];
+  // A video stays up until it is changed by hand, so it can play through.
+  const holding = item.type === 'video';
+
   useEffect(() => {
-    if (count < 2 || paused || reduced) return undefined;
+    if (count < 2 || paused || reduced || holding) return undefined;
     const id = window.setInterval(() => setIndex((i) => (i + 1) % count), SLIDE_MS);
     return () => window.clearInterval(id);
-  }, [count, paused, reduced]);
-
-  const item = media[index];
+  }, [count, paused, reduced, holding]);
 
   return (
     <div
@@ -91,6 +93,7 @@ function Slideshow({ media, stat }) {
               loop
               playsInline
               aria-label={item.alt}
+              data-fit={item.fit}
             />
           ) : (
             <img src={item.src} alt={item.alt ?? ''} loading="lazy" data-fit={item.fit} />
