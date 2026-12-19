@@ -78,7 +78,7 @@ export const sections = [
         title: 'Pak Him (Ryan) Kwok',
         subtitle: 'Software developer · Edinburgh AI & CS graduate',
         body:
-          'I graduated in Artificial Intelligence and Computer Science from the University of Edinburgh, and I am looking for software developer roles. I build with Java and Spring Boot on the backend, React on the frontend, and PyTorch when the problem needs a model.',
+          'I graduated in Artificial Intelligence and Computer Science from the University of Edinburgh, and I am looking for software developer roles. I am a fast learner who is keen to pick up new technologies, and I am strongest in Java, Python, JavaScript and SQL.',
         tags: ['Java', 'Spring Boot', 'React', 'PyTorch'],
         media: [{ type: 'image', src: 'media/about-ryan.jpg', alt: 'Ryan at lunch, smiling over a pizza' }],
       },
