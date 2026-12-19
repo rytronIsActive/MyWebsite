@@ -1897,88 +1897,6 @@ p {
   width: auto;
 }
 
-/* ---------- Links: airmail ---------- */
-.story--airmail::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border: 12px solid transparent;
-  border-image: repeating-linear-gradient(
-      -45deg,
-      var(--accent) 0 14px,
-      transparent 14px 24px,
-      var(--accent2) 24px 38px,
-      transparent 38px 48px
-    )
-    12;
-  pointer-events: none;
-}
-
-.story--airmail .kicker {
-  border-radius: 3px;
-  background: var(--accent);
-  color: #fff;
-}
-
-.story--airmail .link-row {
-  border-style: dashed;
-}
-
-.story--airmail .link-row--solid {
-  border-style: solid;
-}
-
-.stamp {
-  position: relative;
-  display: block;
-  height: 100%;
-  aspect-ratio: 1.6;
-}
-
-.stamp__face {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
-  align-content: space-between;
-  height: 100%;
-  aspect-ratio: 0.82;
-  padding: 10% 9%;
-  background: var(--accent);
-  color: #fff;
-  transform: rotate(-4deg);
-  /* perforated edge: dots in the page colour around a red face */
-  border: 6px dotted var(--bg);
-  outline: 2px solid #fff;
-  outline-offset: -10px;
-}
-
-.stamp__initials {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: clamp(1.6rem, 3vw, 2.6rem);
-  line-height: 1;
-}
-
-.stamp__value {
-  font-weight: 800;
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-}
-
-.stamp__postmark {
-  position: absolute;
-  top: 12%;
-  left: 38%;
-  width: 70%;
-  fill: none;
-  stroke: var(--fg);
-  stroke-width: 2.2;
-  opacity: 0.55;
-  transform: rotate(-8deg);
-}
-
 /* list-card decoration slot for motifs */
 .split__art--motif {
   display: flex;
@@ -2006,13 +1924,6 @@ p {
   top: -38px;
   right: -38px;
   width: 130px;
-}
-
-.tile-art--airmail {
-  inset: 0;
-  border: 9px solid transparent;
-  border-radius: 24px;
-  border-image: repeating-linear-gradient(-45deg, var(--accent) 0 10px, transparent 10px 17px, var(--accent2) 17px 27px, transparent 27px 34px) 9;
 }
 
 .tile-art--career {
@@ -2046,14 +1957,6 @@ p {
 }
 
 @media (max-width: 820px) {
-  .stamp__initials {
-    font-size: 1.25rem;
-  }
-
-  .stamp__value {
-    font-size: 0.5rem;
-  }
-
   .timeline__when {
     display: none;
   }

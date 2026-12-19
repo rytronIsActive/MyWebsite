@@ -21,9 +21,9 @@ export const themes = {
   vinyl: { bg: '#24082F', fg: '#FDEBF4', accent: '#FF4F9A', accent2: '#FFB86B' },
   'vinyl-deep': { bg: '#FF4F9A', fg: '#24082F', accent: '#24082F', accent2: '#FFE3EF' },
 
-  // Links: airmail blue and red
-  airmail: { bg: '#E3EDFF', fg: '#0B2A6F', accent: '#E63946', accent2: '#1D4ED8' },
-  'airmail-deep': { bg: '#0B2A6F', fg: '#E3EDFF', accent: '#FF5A66', accent2: '#7FA7FF' },
+  // Links: lime
+  lime: { bg: '#D9FF43', fg: '#152300', accent: '#8BC400', accent2: '#4A6B00' },
+  'lime-deep': { bg: '#2E4200', fg: '#F3FFD0', accent: '#B6F000', accent2: '#D9FF43' },
 };
 
 // The theme a card is drawn in: a card may name its own, otherwise it takes

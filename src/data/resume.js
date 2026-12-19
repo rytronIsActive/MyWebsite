@@ -12,14 +12,13 @@
  *   links    the final card: links, CV download and a contact card
  *
  * Colours: each section sets one `theme` (see src/themes.js: code, academic,
- * career, vinyl, airmail) and its cards alternate between that colour's main
+ * career, vinyl, lime) and its cards alternate between that colour's main
  * and deep tones. A card can still set its own `theme` to override this.
  * Each section also sets a `motif`, its design:
  *   academic  University: serif type, a framed page, a round seal
  *   career    Work: a career timeline in the header (each card's `tab` and
  *             `when`), photos taped on like a pinboard
  *   vinyl     Projects: each project is a track, posters become record sleeves
- *   airmail   Links: an airmail border and a postage stamp
  * The About section is styled as a code editor (`motif: 'code'`): each card
  * names a `file` in UPPER_SNAKE_CASE (shown as an editor tab) and can show a short `code` panel.
  *
@@ -429,8 +428,7 @@ SELECT COUNT(*) FROM certs;     -- 3`,
     id: 'links',
     title: 'Links',
     blurb: 'Where to find me',
-    theme: 'airmail',
-    motif: 'airmail',
+    theme: 'lime',
     cards: [
       {
         type: 'links',

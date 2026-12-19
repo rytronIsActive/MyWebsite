@@ -32,23 +32,6 @@ export function Vinyl({ className = '' }) {
   );
 }
 
-// Links: a postage stamp with a postmark.
-export function Stamp({ className = '' }) {
-  return (
-    <span className={`stamp ${className}`} aria-hidden="true">
-      <span className="stamp__face">
-        <span className="stamp__initials">RK</span>
-        <span className="stamp__value">AIR MAIL</span>
-      </span>
-      <svg className="stamp__postmark" viewBox="0 0 160 80">
-        <circle cx="40" cy="40" r="32" />
-        <circle cx="40" cy="40" r="25" />
-        <path d="M80 22 q10 -8 20 0 t20 0 t20 0 M80 40 q10 -8 20 0 t20 0 t20 0 M80 58 q10 -8 20 0 t20 0 t20 0" />
-      </svg>
-    </span>
-  );
-}
-
 // Work: the career timeline under the header, one stop per card.
 export function Timeline({ cards, current, onSelect }) {
   return (
@@ -75,7 +58,6 @@ export function Timeline({ cards, current, onSelect }) {
 export function TileArt({ motif }) {
   if (motif === 'academic') return <Seal className="tile-art tile-art--seal" />;
   if (motif === 'vinyl') return <Vinyl className="tile-art tile-art--vinyl" />;
-  if (motif === 'airmail') return <span className="tile-art tile-art--airmail" aria-hidden="true" />;
   if (motif === 'career') {
     return (
       <span className="tile-art tile-art--career" aria-hidden="true">
@@ -93,6 +75,5 @@ export function TileArt({ motif }) {
 export function MotifArt({ motif }) {
   if (motif === 'academic') return <Seal className="motif-art" />;
   if (motif === 'vinyl') return <Vinyl className="motif-art motif-art--vinyl" />;
-  if (motif === 'airmail') return <Stamp className="motif-art" />;
   return null;
 }
