@@ -9,6 +9,7 @@ import { cardVariants } from './variants.js';
 
 const SWIPE_PX = 50;
 const TAP_PX = 10;
+const GUTTER = Array.from({ length: 80 }, (_, i) => i + 1);
 
 function isInteractive(target) {
   return Boolean(target.closest('a, button, input, textarea, select, video, [role="button"]'));
@@ -111,6 +112,13 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
       className={`screen story${section.backdrop ? ` story--${section.backdrop}` : ''}`}
       style={themeVars(cardTheme(section, c))}
     >
+      {section.backdrop === 'code' && (
+        <div className="ide-gutter" aria-hidden="true">
+          {GUTTER.map((n) => (
+            <span key={n}>{n}</span>
+          ))}
+        </div>
+      )}
       <header className="story__header">
         <nav className="progress" aria-label={`${section.title}: cards`}>
           {section.cards.map((item, i) => (

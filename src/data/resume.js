@@ -15,7 +15,7 @@
  * tangerine, pink, lime) and its cards alternate between that colour's main
  * and deep tones. A card can still set its own `theme` to override this.
  * The About section is styled as a code editor (`backdrop: 'code'`): each card
- * names a `file` (shown as an editor tab) and can show a short `code` panel.
+ * names a `file` in UPPER_SNAKE_CASE (shown as an editor tab) and can show a short `code` panel.
  *
  * Adding media to a feature card, e.g.
  *   media: [
@@ -68,7 +68,7 @@ export const sections = [
       {
         type: 'feature',
         id: 'hello',
-        file: 'Ryan.java',
+        file: 'ABOUT_ME',
         kicker: 'Meet',
         title: 'Pak Him (Ryan) Kwok',
         subtitle: 'Software engineer · Hong Kong',
@@ -80,7 +80,7 @@ export const sections = [
       {
         type: 'toplist',
         id: 'languages',
-        file: 'languages.py',
+        file: 'TOP_LANGUAGES',
         code: `langs = ["Java", "Python", "JavaScript",
          "SQL", "HTML & CSS"]
 for rank, lang in enumerate(langs, 1):
@@ -98,7 +98,7 @@ for rank, lang in enumerate(langs, 1):
       {
         type: 'genres',
         id: 'skills',
-        file: 'stack.yml',
+        file: 'TECH_STACK',
         code: `backend:  [Spring Boot, Microservices]
 frontend: [React, Next.js, Tailwind]
 ai:       [PyTorch, Computer Vision]
@@ -118,7 +118,7 @@ infra:    [Docker, AWS EC2, Linux]`,
       {
         type: 'toplist',
         id: 'certifications',
-        file: 'certs.json',
+        file: 'CERTIFICATIONS',
         code: `{
   "microsoft": "Azure AI Fundamentals",
   "ibm": "Machine Learning with Python",
@@ -135,7 +135,7 @@ infra:    [Docker, AWS EC2, Linux]`,
       {
         type: 'stats',
         id: 'numbers',
-        file: 'stats.sql',
+        file: 'BY_THE_NUMBERS',
         code: `SELECT COUNT(*) FROM projects;  -- 6
 SELECT COUNT(*) FROM roles;     -- 4
 SELECT COUNT(*) FROM degrees;   -- 1
