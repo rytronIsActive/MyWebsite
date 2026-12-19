@@ -6,7 +6,7 @@ import { Fragment } from 'react';
 
 const CODE = `// about.java
 public class Ryan extends Engineer {
-    private final String base = "Hong Kong";
+    private final String degree = "AI & CS, Edinburgh";
     private final List<String> stack =
         List.of("Java", "Spring Boot", "React", "PyTorch");
 

@@ -85,7 +85,7 @@ export function Intro({ onDone }) {
           inert={!done}
         >
           <p className="intro__sub">
-            {profile.role} in {profile.location} · {profile.education}
+            {profile.role} · {profile.education}
           </p>
           <button
             ref={buttonRef}

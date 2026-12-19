@@ -2,7 +2,9 @@
 
 My resume as a run of story cards: bold colour, big numbers, photos and a
 "top 5" or two, loosely inspired by end-of-year music recaps. Each section has
-its own colour (About is a green "terminal" with code in the background).
+its own colour and design: About is a code editor, University an academic
+page with a seal, Work a career timeline with taped-on photos and Projects a
+record album.
 
 **Live site:** https://rytronisactive.github.io/MyWebsite/ (once GitHub Pages is on, see below)
 

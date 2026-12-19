@@ -3,15 +3,21 @@ import { links, profile } from '../data/resume.js';
 import { useCountUp } from '../hooks/useCountUp.js';
 import { DownloadIcon, ExternalIcon } from './Icons.jsx';
 import { CodePanel } from './CodeBackdrop.jsx';
+import { MotifArt } from './Motifs.jsx';
 import { Shapes } from './Shapes.jsx';
 import { Visual } from './Visual.jsx';
 import { pop, rise } from './variants.js';
 
-function Head({ card, headingId }) {
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+function Head({ card, headingId, motif, index }) {
+  // Projects read like an album: every card after the playlist is a numbered track.
+  const track = motif === 'vinyl' && index > 0 ? `Track ${String(index).padStart(2, '0')}` : null;
   return (
     <>
       {card.kicker && (
         <motion.p variants={rise} className="kicker">
+          {track && <span className="kicker__track">{track}</span>}
           {card.kicker}
         </motion.p>
       )}
@@ -47,14 +53,14 @@ function Tags({ tags, onTag }) {
   );
 }
 
-function FeatureCard({ card, headingId, variant, onTag }) {
+function FeatureCard({ card, headingId, variant, onTag, motif, index }) {
   return (
     <div className="feature">
       <div className="feature__head">
-        <Head card={card} headingId={headingId} />
+        <Head card={card} headingId={headingId} motif={motif} index={index} />
       </div>
       <motion.div variants={pop} className="feature__visual">
-        <Visual card={card} variant={variant} />
+        <Visual card={card} variant={variant} motif={motif} />
       </motion.div>
       <div className="feature__body">
         {card.body && (
@@ -75,7 +81,14 @@ function FeatureCard({ card, headingId, variant, onTag }) {
   );
 }
 
-function Art({ variant, card }) {
+function Art({ variant, card, motif }) {
+  if (motif && motif !== 'code' && motif !== 'career') {
+    return (
+      <motion.div variants={pop} className="split__art split__art--motif">
+        <MotifArt motif={motif} />
+      </motion.div>
+    );
+  }
   if (card?.code) {
     return (
       <motion.div variants={pop} className="split__code">
@@ -90,18 +103,18 @@ function Art({ variant, card }) {
   );
 }
 
-function TopListCard({ card, headingId, variant }) {
+function TopListCard({ card, headingId, variant, motif, index }) {
   return (
     <div className="split">
       <div className="split__head">
-        <Head card={card} headingId={headingId} />
-        <Art variant={variant} card={card} />
+        <Head card={card} headingId={headingId} motif={motif} index={index} />
+        <Art variant={variant} card={card} motif={motif} />
       </div>
       <ol className="toplist">
         {card.items.map((item, i) => (
           <motion.li variants={rise} key={item.name} className="toplist__item">
             <span className="toplist__rank" aria-hidden="true">
-              {i + 1}
+              {motif === 'academic' ? ROMAN[i] : i + 1}
             </span>
             <span>
               <span className="toplist__name">{item.name}</span>
@@ -114,12 +127,12 @@ function TopListCard({ card, headingId, variant }) {
   );
 }
 
-function GenresCard({ card, headingId, variant, onTag }) {
+function GenresCard({ card, headingId, variant, onTag, motif, index }) {
   return (
     <div className="split">
       <div className="split__head">
-        <Head card={card} headingId={headingId} />
-        <Art variant={variant} card={card} />
+        <Head card={card} headingId={headingId} motif={motif} index={index} />
+        <Art variant={variant} card={card} motif={motif} />
       </div>
       <div className="genres">
         {card.groups.map((group) => (
@@ -157,12 +170,12 @@ function StatTile({ stat }) {
   );
 }
 
-function StatsCard({ card, headingId, variant }) {
+function StatsCard({ card, headingId, variant, motif, index }) {
   return (
     <div className="split">
       <div className="split__head">
-        <Head card={card} headingId={headingId} />
-        <Art variant={variant} card={card} />
+        <Head card={card} headingId={headingId} motif={motif} index={index} />
+        <Art variant={variant} card={card} motif={motif} />
       </div>
       <ul className="stat-grid">
         {card.stats.map((stat) => (
@@ -173,17 +186,16 @@ function StatsCard({ card, headingId, variant }) {
   );
 }
 
-function LinksCard({ card, headingId, variant }) {
+function LinksCard({ card, headingId, variant, motif, index }) {
   return (
     <div className="split split--links">
       <div className="split__head">
-        <Head card={card} headingId={headingId} />
+        <Head card={card} headingId={headingId} motif={motif} index={index} />
         {card.body && (
           <motion.p variants={rise} className="body">
             {card.body}
           </motion.p>
         )}
-        <Art variant={variant} card={card} />
       </div>
       <ul className="link-list">
         {links.map((link) => {
