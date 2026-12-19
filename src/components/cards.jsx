@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { links, profile, summary } from '../data/resume.js';
+import { links, profile } from '../data/resume.js';
 import { useCountUp } from '../hooks/useCountUp.js';
 import { DownloadIcon, ExternalIcon } from './Icons.jsx';
+import { CodePanel } from './CodeBackdrop.jsx';
 import { Shapes } from './Shapes.jsx';
 import { Visual } from './Visual.jsx';
 import { pop, rise } from './variants.js';
@@ -74,7 +75,14 @@ function FeatureCard({ card, headingId, variant, onTag }) {
   );
 }
 
-function Art({ variant }) {
+function Art({ variant, card }) {
+  if (card?.code) {
+    return (
+      <motion.div variants={pop} className="split__code">
+        <CodePanel file={card.file} code={card.code} />
+      </motion.div>
+    );
+  }
   return (
     <motion.div variants={pop} className="split__art">
       <Shapes variant={variant} kind="art" />
@@ -87,7 +95,7 @@ function TopListCard({ card, headingId, variant }) {
     <div className="split">
       <div className="split__head">
         <Head card={card} headingId={headingId} />
-        <Art variant={variant} />
+        <Art variant={variant} card={card} />
       </div>
       <ol className="toplist">
         {card.items.map((item, i) => (
@@ -111,7 +119,7 @@ function GenresCard({ card, headingId, variant, onTag }) {
     <div className="split">
       <div className="split__head">
         <Head card={card} headingId={headingId} />
-        <Art variant={variant} />
+        <Art variant={variant} card={card} />
       </div>
       <div className="genres">
         {card.groups.map((group) => (
@@ -154,7 +162,7 @@ function StatsCard({ card, headingId, variant }) {
     <div className="split">
       <div className="split__head">
         <Head card={card} headingId={headingId} />
-        <Art variant={variant} />
+        <Art variant={variant} card={card} />
       </div>
       <ul className="stat-grid">
         {card.stats.map((stat) => (
@@ -165,7 +173,7 @@ function StatsCard({ card, headingId, variant }) {
   );
 }
 
-function LinksCard({ card, headingId }) {
+function LinksCard({ card, headingId, variant }) {
   return (
     <div className="split split--links">
       <div className="split__head">
@@ -175,72 +183,40 @@ function LinksCard({ card, headingId }) {
             {card.body}
           </motion.p>
         )}
-        <ul className="link-list">
-          {links.map((link) => {
-            const external = link.url.startsWith('http');
-            return (
-              <motion.li variants={rise} key={link.url}>
-                <a
-                  className="link-row"
-                  href={link.url}
-                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  <span>
-                    <span className="link-row__label">{link.label}</span>
-                    <span className="link-row__url">{link.display}</span>
-                  </span>
-                  <ExternalIcon />
-                  {external && <span className="sr-only"> (opens in a new tab)</span>}
-                </a>
-              </motion.li>
-            );
-          })}
-          {profile.cvUrl && (
-            <motion.li variants={rise}>
-              <a className="link-row link-row--solid" href={profile.cvUrl} download>
+        <Art variant={variant} card={card} />
+      </div>
+      <ul className="link-list">
+        {links.map((link) => {
+          const external = link.url.startsWith('http');
+          return (
+            <motion.li variants={rise} key={link.url}>
+              <a
+                className="link-row"
+                href={link.url}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
                 <span>
-                  <span className="link-row__label">Download CV</span>
-                  <span className="link-row__url">PDF</span>
+                  <span className="link-row__label">{link.label}</span>
+                  <span className="link-row__url">{link.display}</span>
                 </span>
-                <DownloadIcon />
+                <ExternalIcon />
+                {external && <span className="sr-only"> (opens in a new tab)</span>}
               </a>
             </motion.li>
-          )}
-        </ul>
-      </div>
-      <motion.div variants={pop} className="summary">
-        <Shapes variant={2} kind="summary" />
-        <div className="summary__top">
-          <span className="summary__name">{profile.name}</span>
-          <span className="summary__year">2026, unwrapped</span>
-        </div>
-        <div className="summary__cols">
-          <div>
-            <h3 className="summary__heading">Top languages</h3>
-            <ol className="summary__list">
-              {summary.topLanguages.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <h3 className="summary__heading">Top projects</h3>
-            <ol className="summary__list">
-              {summary.topProjects.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ol>
-          </div>
-        </div>
-        <div className="summary__highlights">
-          {summary.highlights.map((h) => (
-            <div key={h.label}>
-              <span className="summary__value">{h.value}</span>
-              <span className="summary__label">{h.label}</span>
-            </div>
-          ))}
-        </div>
-      </motion.div>
+          );
+        })}
+        {profile.cvUrl && (
+          <motion.li variants={rise}>
+            <a className="link-row link-row--solid" href={profile.cvUrl} download>
+              <span>
+                <span className="link-row__label">Download CV</span>
+                <span className="link-row__url">PDF</span>
+              </span>
+              <DownloadIcon />
+            </a>
+          </motion.li>
+        )}
+      </ul>
     </div>
   );
 }

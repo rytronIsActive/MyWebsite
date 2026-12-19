@@ -2,7 +2,7 @@
   "name": "mywebsite",
   "private": true,
   "version": "1.0.0",
-  "description": "Ryan Kwok's resume, told as a year-in-review story.",
+  "description": "Ryan Kwok's resume, told as bold story cards.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

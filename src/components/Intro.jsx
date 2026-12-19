@@ -7,24 +7,34 @@ import { useCoarsePointer } from '../hooks/useCoarsePointer.js';
 import { ArrowRight } from './Icons.jsx';
 import { Shapes } from './Shapes.jsx';
 
+const HI = 'Hi,';
 const LINE = `I am ${profile.firstName}`;
-const HI_DELAY_MS = 1000;
+const START_DELAY_MS = 450;
+const PAUSE_AFTER_HI_MS = 650;
 const IGNORED_KEYS = new Set(['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock']);
 
-// Page 1, the hook: "Hi," first, then "I am Ryan" typed out.
+// Page 1, the hook: "Hi," typed out, a beat, then "I am Ryan" typed out.
 // Any key or click finishes the animation; the next one moves on.
 export function Intro({ onDone }) {
   const reduced = useReducedMotion();
   const coarse = useCoarsePointer();
-  const [typing, setTyping] = useState(false);
+  const [typingHi, setTypingHi] = useState(false);
+  const [typingLine, setTypingLine] = useState(false);
   const [skipped, setSkipped] = useState(Boolean(reduced));
-  const { typed, done } = useTypewriter(LINE, { start: typing, skip: skipped, speed: 95 });
+  const hi = useTypewriter(HI, { start: typingHi, skip: skipped, speed: 170 });
+  const { typed, done } = useTypewriter(LINE, { start: typingLine, skip: skipped, speed: 95 });
   const buttonRef = useRef(null);
 
   useEffect(() => {
-    const id = window.setTimeout(() => setTyping(true), HI_DELAY_MS);
+    const id = window.setTimeout(() => setTypingHi(true), START_DELAY_MS);
     return () => window.clearTimeout(id);
   }, []);
+
+  useEffect(() => {
+    if (!hi.done) return undefined;
+    const id = window.setTimeout(() => setTypingLine(true), PAUSE_AFTER_HI_MS);
+    return () => window.clearTimeout(id);
+  }, [hi.done]);
 
   useEffect(() => {
     if (done) buttonRef.current?.focus({ preventScroll: true });
@@ -33,7 +43,8 @@ export function Intro({ onDone }) {
   const activate = useCallback(() => {
     if (!done) {
       setSkipped(true);
-      setTyping(true);
+      setTypingHi(true);
+      setTypingLine(true);
     } else {
       onDone();
     }
@@ -56,19 +67,14 @@ export function Intro({ onDone }) {
     <div className="screen intro" style={themeVars('ink')} onClick={activate}>
       <Shapes variant={0} kind="intro" />
       <div className="intro__inner">
-        <h1 className="intro__title" aria-label={`Hi, ${LINE}`}>
-          <motion.span
-            className="intro__hi"
-            aria-hidden="true"
-            initial={reduced ? false : { opacity: 0, scale: 0.5, rotate: -10 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 13, delay: 0.15 }}
-          >
-            Hi,
-          </motion.span>
+        <h1 className="intro__title" aria-label={`${HI} ${LINE}`}>
+          <span className="intro__hi" aria-hidden="true">
+            {hi.typed}
+            {!typingLine && <span className="caret" />}
+          </span>
           <span className="intro__line" aria-hidden="true">
             {typed}
-            <span className="caret" data-done={done} />
+            {typingLine && <span className="caret" data-done={done} />}
           </span>
         </h1>
         <motion.div

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { sections } from '../data/resume.js';
-import { themeVars } from '../themes.js';
+import { cardTheme, themeVars } from '../themes.js';
 import { useCoarsePointer } from '../hooks/useCoarsePointer.js';
 import { CardBody } from './cards.jsx';
 import { ArrowLeft, ArrowRight, HomeIcon } from './Icons.jsx';
@@ -9,6 +9,7 @@ import { cardVariants } from './variants.js';
 
 const SWIPE_PX = 50;
 const TAP_PX = 10;
+const GUTTER = Array.from({ length: 80 }, (_, i) => i + 1);
 
 function isInteractive(target) {
   return Boolean(target.closest('a, button, input, textarea, select, video, [role="button"]'));
@@ -107,7 +108,17 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
         : { small: null, main: 'Menu' };
 
   return (
-    <div className="screen story" style={themeVars(card.theme)}>
+    <div
+      className={`screen story${section.backdrop ? ` story--${section.backdrop}` : ''}`}
+      style={themeVars(cardTheme(section, c))}
+    >
+      {section.backdrop === 'code' && (
+        <div className="ide-gutter" aria-hidden="true">
+          {GUTTER.map((n) => (
+            <span key={n}>{n}</span>
+          ))}
+        </div>
+      )}
       <header className="story__header">
         <nav className="progress" aria-label={`${section.title}: cards`}>
           {section.cards.map((item, i) => (
@@ -135,6 +146,23 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
             <HomeIcon />
           </button>
         </div>
+        {section.backdrop === 'code' && (
+          // Editor-style file tabs; a pointer shortcut that mirrors the progress bar above.
+          <div className="ide-tabs" aria-hidden="true">
+            {section.cards.map((item, i) => (
+              <button
+                key={item.id}
+                type="button"
+                tabIndex={-1}
+                className="ide-tab"
+                data-active={i === c}
+                onClick={() => goTo(s, i)}
+              >
+                {item.file ?? item.id}
+              </button>
+            ))}
+          </div>
+        )}
       </header>
 
       <main

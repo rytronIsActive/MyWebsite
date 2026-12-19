@@ -99,4 +99,4 @@ export function search(query, limit = 8) {
   return [...sectionHits, ...cardHits].slice(0, limit);
 }
 
-export const suggestions = ['Java', 'PyTorch', 'React', 'SQL', 'Docker'];
+export const suggestions = ['Java', 'Spring Boot', 'React', 'SQL', 'Docker'];
