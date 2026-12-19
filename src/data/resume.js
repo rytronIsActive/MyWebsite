@@ -232,6 +232,7 @@ SELECT COUNT(*) FROM certs;     -- 3`,
           'Currently developing an end-to-end, cloud-deployable full-stack application, integrating frontend, backend services, database management and deployment workflows.',
         ],
         tags: ['Java', 'OOP', 'SOLID', 'JVM', 'Stream API', 'System design', 'Microservices', 'RESTful APIs'],
+        stat: { value: 'Now', label: 'building an end-to-end, cloud-deployable full-stack app' },
       },
       {
         type: 'feature',
