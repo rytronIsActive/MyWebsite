@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { links, profile } from '../data/resume.js';
 import { useCountUp } from '../hooks/useCountUp.js';
 import { DownloadIcon, ExternalIcon } from './Icons.jsx';
+import { CodePanel } from './CodeBackdrop.jsx';
 import { Shapes } from './Shapes.jsx';
 import { Visual } from './Visual.jsx';
 import { pop, rise } from './variants.js';
@@ -74,7 +75,14 @@ function FeatureCard({ card, headingId, variant, onTag }) {
   );
 }
 
-function Art({ variant }) {
+function Art({ variant, card }) {
+  if (card?.code) {
+    return (
+      <motion.div variants={pop} className="split__code">
+        <CodePanel file={card.file} code={card.code} />
+      </motion.div>
+    );
+  }
   return (
     <motion.div variants={pop} className="split__art">
       <Shapes variant={variant} kind="art" />
@@ -87,7 +95,7 @@ function TopListCard({ card, headingId, variant }) {
     <div className="split">
       <div className="split__head">
         <Head card={card} headingId={headingId} />
-        <Art variant={variant} />
+        <Art variant={variant} card={card} />
       </div>
       <ol className="toplist">
         {card.items.map((item, i) => (
@@ -111,7 +119,7 @@ function GenresCard({ card, headingId, variant, onTag }) {
     <div className="split">
       <div className="split__head">
         <Head card={card} headingId={headingId} />
-        <Art variant={variant} />
+        <Art variant={variant} card={card} />
       </div>
       <div className="genres">
         {card.groups.map((group) => (
@@ -154,7 +162,7 @@ function StatsCard({ card, headingId, variant }) {
     <div className="split">
       <div className="split__head">
         <Head card={card} headingId={headingId} />
-        <Art variant={variant} />
+        <Art variant={variant} card={card} />
       </div>
       <ul className="stat-grid">
         {card.stats.map((stat) => (
@@ -175,7 +183,7 @@ function LinksCard({ card, headingId, variant }) {
             {card.body}
           </motion.p>
         )}
-        <Art variant={variant} />
+        <Art variant={variant} card={card} />
       </div>
       <ul className="link-list">
         {links.map((link) => {

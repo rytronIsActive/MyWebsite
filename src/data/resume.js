@@ -14,7 +14,8 @@
  * Colours: each section sets one `theme` (see src/themes.js: code, violet,
  * tangerine, pink, lime) and its cards alternate between that colour's main
  * and deep tones. A card can still set its own `theme` to override this.
- * The About section also gets the code backdrop (`backdrop: 'code'`).
+ * The About section is styled as a code editor (`backdrop: 'code'`): each card
+ * names a `file` (shown as an editor tab) and can show a short `code` panel.
  *
  * Adding media to a feature card, e.g.
  *   media: [
@@ -67,6 +68,7 @@ export const sections = [
       {
         type: 'feature',
         id: 'hello',
+        file: 'Ryan.java',
         kicker: 'Meet',
         title: 'Pak Him (Ryan) Kwok',
         subtitle: 'Software engineer · Hong Kong',
@@ -78,6 +80,11 @@ export const sections = [
       {
         type: 'toplist',
         id: 'languages',
+        file: 'languages.py',
+        code: `langs = ["Java", "Python", "JavaScript",
+         "SQL", "HTML & CSS"]
+for rank, lang in enumerate(langs, 1):
+    print(f"#{rank} {lang}")`,
         kicker: 'On repeat',
         title: 'Top languages',
         items: [
@@ -91,6 +98,11 @@ export const sections = [
       {
         type: 'genres',
         id: 'skills',
+        file: 'stack.yml',
+        code: `backend:  [Spring Boot, Microservices]
+frontend: [React, Next.js, Tailwind]
+ai:       [PyTorch, Computer Vision]
+infra:    [Docker, AWS EC2, Linux]`,
         kicker: 'Top genres',
         title: 'What I work on',
         groups: [
@@ -106,6 +118,12 @@ export const sections = [
       {
         type: 'toplist',
         id: 'certifications',
+        file: 'certs.json',
+        code: `{
+  "microsoft": "Azure AI Fundamentals",
+  "ibm": "Machine Learning with Python",
+  "mit": "Data Science & Machine Learning"
+}`,
         kicker: 'Certifications',
         title: 'Certified',
         items: [
@@ -117,6 +135,11 @@ export const sections = [
       {
         type: 'stats',
         id: 'numbers',
+        file: 'stats.sql',
+        code: `SELECT COUNT(*) FROM projects;  -- 6
+SELECT COUNT(*) FROM roles;     -- 4
+SELECT COUNT(*) FROM degrees;   -- 1
+SELECT COUNT(*) FROM certs;     -- 3`,
         kicker: 'By the numbers',
         title: 'The short version',
         stats: [

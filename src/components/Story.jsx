@@ -4,7 +4,6 @@ import { sections } from '../data/resume.js';
 import { cardTheme, themeVars } from '../themes.js';
 import { useCoarsePointer } from '../hooks/useCoarsePointer.js';
 import { CardBody } from './cards.jsx';
-import { CodeBackdrop } from './CodeBackdrop.jsx';
 import { ArrowLeft, ArrowRight, HomeIcon } from './Icons.jsx';
 import { cardVariants } from './variants.js';
 
@@ -112,7 +111,6 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
       className={`screen story${section.backdrop ? ` story--${section.backdrop}` : ''}`}
       style={themeVars(cardTheme(section, c))}
     >
-      {section.backdrop === 'code' && <CodeBackdrop />}
       <header className="story__header">
         <nav className="progress" aria-label={`${section.title}: cards`}>
           {section.cards.map((item, i) => (
@@ -140,6 +138,23 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
             <HomeIcon />
           </button>
         </div>
+        {section.backdrop === 'code' && (
+          // Editor-style file tabs; a pointer shortcut that mirrors the progress bar above.
+          <div className="ide-tabs" aria-hidden="true">
+            {section.cards.map((item, i) => (
+              <button
+                key={item.id}
+                type="button"
+                tabIndex={-1}
+                className="ide-tab"
+                data-active={i === c}
+                onClick={() => goTo(s, i)}
+              >
+                {item.file ?? item.id}
+              </button>
+            ))}
+          </div>
+        )}
       </header>
 
       <main

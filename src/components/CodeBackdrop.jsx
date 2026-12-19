@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
 
-// Decoration for the About section: faint, slowly scrolling source code
-// in the languages from the CV. Purely visual: hidden from assistive technology.
+// Code decoration for the About section: a scrolling code backdrop for the
+// menu tile, and small editor panels for the cards. Both are purely visual
+// and hidden from assistive technology.
 
 const CODE = `// about.java
 public class Ryan extends Engineer {
@@ -49,11 +50,11 @@ class OpportunityController {
 }`;
 
 const KEYWORDS = new Set(
-  'public private final class extends return var new for in def if else import export default function const let SELECT FROM WHERE AND GROUP BY ORDER AS DESC do done echo @Override @RestController @GetMapping @RequestParam'.split(
+  'public private final class extends return var new for in def if else import export default function const let print enumerate SELECT FROM WHERE AND GROUP BY ORDER AS DESC COUNT do done echo @Override @RestController @GetMapping @RequestParam'.split(
     ' ',
   ),
 );
-const TOKEN = /(\/\/.*|--.*|#.*|"[^"]*"|'[^']*'|@?\b[A-Za-z_]+\b|\b\d+(?:\.\d+)?\b)/g;
+const TOKEN = /(\/\/.*|--.*|#.*|f?"[^"]*"|'[^']*'|@?\b[A-Za-z_]+\b|\b\d+(?:\.\d+)?\b)/g;
 
 function highlight(line) {
   const parts = [];
@@ -63,8 +64,8 @@ function highlight(line) {
     if (m.index > last) parts.push([null, line.slice(last, m.index)]);
     let cls = null;
     if (/^(\/\/|--|#)/.test(text) && !/^#!/.test(text)) cls = 'cm';
-    else if (/^["']/.test(text)) cls = 'st';
-    else if (KEYWORDS.has(text)) cls = 'kw';
+    else if (/^f?["']/.test(text)) cls = 'st';
+    else if (KEYWORDS.has(text) || line[m.index + text.length] === ':') cls = 'kw';
     else if (/^\d/.test(text)) cls = 'nu';
     else if (/^[A-Z]/.test(text)) cls = 'ty';
     parts.push([cls, text]);
@@ -74,12 +75,10 @@ function highlight(line) {
   return parts;
 }
 
-const LINES = CODE.split('\n').map(highlight);
-
-function Block() {
+function Lines({ lines, className }) {
   return (
-    <pre className="code-bg__block">
-      {LINES.map((parts, i) => (
+    <pre className={className}>
+      {lines.map((parts, i) => (
         // eslint-disable-next-line react/no-array-index-key
         <Fragment key={i}>
           <span className="code-bg__ln">{String(i + 1).padStart(2, ' ')}</span>
@@ -100,13 +99,32 @@ function Block() {
   );
 }
 
+const LINES = CODE.split('\n').map(highlight);
+
 export function CodeBackdrop({ kind = 'screen' }) {
   return (
     <div className={`code-bg code-bg--${kind}`} aria-hidden="true">
       <div className="code-bg__scroll">
-        <Block />
-        <Block />
+        <Lines lines={LINES} className="code-bg__block" />
+        <Lines lines={LINES} className="code-bg__block" />
       </div>
+    </div>
+  );
+}
+
+// A small editor window: title bar with the file name, then the code.
+export function CodePanel({ file, code }) {
+  return (
+    <div className="code-panel" aria-hidden="true">
+      <div className="code-panel__bar">
+        <span className="code-panel__dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="code-panel__file">{file}</span>
+      </div>
+      <Lines lines={code.split('\n').map(highlight)} className="code-panel__code code-bg__block" />
     </div>
   );
 }
