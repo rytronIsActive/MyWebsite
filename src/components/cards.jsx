@@ -54,14 +54,17 @@ function Tags({ tags, onTag }) {
 }
 
 function FeatureCard({ card, headingId, variant, onTag, motif, index }) {
+  const hasVisual = Boolean(card.media?.length || card.stat);
   return (
-    <div className="feature">
+    <div className={`feature${hasVisual ? '' : ' feature--text'}`}>
       <div className="feature__head">
         <Head card={card} headingId={headingId} motif={motif} index={index} />
       </div>
-      <motion.div variants={pop} className="feature__visual">
-        <Visual card={card} variant={variant} motif={motif} />
-      </motion.div>
+      {hasVisual && (
+        <motion.div variants={pop} className="feature__visual">
+          <Visual card={card} variant={variant} motif={motif} />
+        </motion.div>
+      )}
       <div className="feature__body">
         {card.body && (
           <motion.p variants={rise} className="body">
