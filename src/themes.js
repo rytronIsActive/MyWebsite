@@ -13,9 +13,9 @@ export const themes = {
   academic: { bg: '#F3EBDD', fg: '#13213F', accent: '#A47E24', accent2: '#7B1E2B' },
   'academic-deep': { bg: '#13213F', fg: '#F3EBDD', accent: '#D4AF5A', accent2: '#E9D9B6' },
 
-  // Work: charcoal and signal orange
-  career: { bg: '#15191F', fg: '#F4F1EA', accent: '#FF7A1A', accent2: '#FFC857' },
-  'career-deep': { bg: '#FF7A1A', fg: '#160B03', accent: '#15191F', accent2: '#FFF1E2' },
+  // Work: cobalt blue and sunshine yellow
+  career: { bg: '#2340D8', fg: '#FFFFFF', accent: '#FFD23F', accent2: '#FFE58A' },
+  'career-deep': { bg: '#FFD23F', fg: '#101A4D', accent: '#2340D8', accent2: '#FFFFFF' },
 
   // Projects: midnight plum and hot pink
   vinyl: { bg: '#24082F', fg: '#FDEBF4', accent: '#FF4F9A', accent2: '#FFB86B' },

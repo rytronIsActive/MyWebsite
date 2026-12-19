@@ -1827,7 +1827,7 @@ p {
   right: 14px;
   border-radius: 3px;
   background: var(--accent);
-  color: #160b03;
+  color: var(--bg);
   transform: rotate(2deg);
   box-shadow: none;
 }
