@@ -4,6 +4,7 @@ import { sections } from '../data/resume.js';
 import { cardTheme, themeVars } from '../themes.js';
 import { useCoarsePointer } from '../hooks/useCoarsePointer.js';
 import { CardBody } from './cards.jsx';
+import { Timeline } from './Motifs.jsx';
 import { ArrowLeft, ArrowRight, HomeIcon } from './Icons.jsx';
 import { cardVariants } from './variants.js';
 
@@ -109,10 +110,10 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
 
   return (
     <div
-      className={`screen story${section.backdrop ? ` story--${section.backdrop}` : ''}`}
+      className={`screen story${section.motif ? ` story--${section.motif}` : ''}`}
       style={themeVars(cardTheme(section, c))}
     >
-      {section.backdrop === 'code' && (
+      {section.motif === 'code' && (
         <div className="ide-gutter" aria-hidden="true">
           {GUTTER.map((n) => (
             <span key={n}>{n}</span>
@@ -146,7 +147,8 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
             <HomeIcon />
           </button>
         </div>
-        {section.backdrop === 'code' && (
+        {section.motif === 'career' && <Timeline cards={section.cards} current={c} onSelect={(i) => goTo(s, i)} />}
+        {section.motif === 'code' && (
           // Editor-style file tabs; a pointer shortcut that mirrors the progress bar above.
           <div className="ide-tabs" aria-hidden="true">
             {section.cards.map((item, i) => (
@@ -183,7 +185,14 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
             animate="center"
             exit="exit"
           >
-            <CardBody card={card} headingId={headingId} variant={s + c} onTag={searchTag} />
+            <CardBody
+              card={card}
+              headingId={headingId}
+              variant={s + c}
+              motif={section.motif}
+              index={c}
+              onTag={searchTag}
+            />
           </motion.article>
         </AnimatePresence>
       </main>

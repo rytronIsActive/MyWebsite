@@ -59,7 +59,7 @@ export default function App() {
   const card = position ? sections[position.s].cards[position.c] : null;
   useEffect(() => {
     const name = 'Ryan Kwok';
-    document.title = card ? `${card.title} · ${name}` : route.view === 'hub' ? `Explore · ${name}` : `${name} · Software engineer`;
+    document.title = card ? `${card.title} · ${name}` : route.view === 'hub' ? `Explore · ${name}` : `${name} · Software developer`;
     const color = themes[position ? cardTheme(sections[position.s], position.c) : 'ink'].bg;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
   }, [card, position, route.view]);

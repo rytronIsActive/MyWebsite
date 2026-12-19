@@ -2,19 +2,20 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useCountUp } from '../hooks/useCountUp.js';
 import { Shapes } from './Shapes.jsx';
+import { Vinyl } from './Motifs.jsx';
 
 const SLIDE_MS = 4500;
 
 // The right-hand panel of a feature card: a slideshow when the card has
 // media (with the big number as a sticker, if there is one), otherwise a
 // big-number poster.
-export function Visual({ card, variant = 0 }) {
+export function Visual({ card, variant = 0, motif }) {
   if (card.media?.length) return <Slideshow media={card.media} stat={card.stat} />;
-  if (card.stat) return <StatPoster stat={card.stat} variant={variant} />;
+  if (card.stat) return <StatPoster stat={card.stat} variant={variant} motif={motif} />;
   return null;
 }
 
-export function StatPoster({ stat, variant }) {
+export function StatPoster({ stat, variant, motif }) {
   const reduced = useReducedMotion();
   const display = useCountUp(stat.value, { disabled: reduced });
   const length = String(stat.value).length;
@@ -22,8 +23,8 @@ export function StatPoster({ stat, variant }) {
   const spoken = [stat.prefix, stat.value, stat.label].filter(Boolean).join(' ');
 
   return (
-    <div className="poster" data-size={size}>
-      <Shapes variant={variant} kind="poster" />
+    <div className="poster" data-size={size} data-motif={motif}>
+      {motif === 'vinyl' ? <Vinyl className="poster__vinyl" /> : <Shapes variant={variant} kind="poster" />}
       <p className="poster__content">
         <span className="sr-only">{spoken}</span>
         <span aria-hidden="true">

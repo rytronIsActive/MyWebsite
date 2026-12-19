@@ -11,10 +11,16 @@
  *   stats    a grid of big numbers
  *   links    the final card: links, CV download and a contact card
  *
- * Colours: each section sets one `theme` (see src/themes.js: code, violet,
- * tangerine, pink, lime) and its cards alternate between that colour's main
+ * Colours: each section sets one `theme` (see src/themes.js: code, academic,
+ * career, vinyl, airmail) and its cards alternate between that colour's main
  * and deep tones. A card can still set its own `theme` to override this.
- * The About section is styled as a code editor (`backdrop: 'code'`): each card
+ * Each section also sets a `motif`, its design:
+ *   academic  University: serif type, a framed page, a round seal
+ *   career    Work: a career timeline in the header (each card's `tab` and
+ *             `when`), photos taped on like a pinboard
+ *   vinyl     Projects: each project is a track, posters become record sleeves
+ *   airmail   Links: an airmail border and a postage stamp
+ * The About section is styled as a code editor (`motif: 'code'`): each card
  * names a `file` in UPPER_SNAKE_CASE (shown as an editor tab) and can show a short `code` panel.
  *
  * Adding media to a feature card, e.g.
@@ -30,7 +36,7 @@
 export const profile = {
   name: 'Pak Him (Ryan) Kwok',
   firstName: 'Ryan',
-  role: 'Software engineer',
+  role: 'Software developer',
   location: 'Hong Kong',
   education: 'AI & Computer Science, University of Edinburgh',
   email: 'ryankwok991@gmail.com',
@@ -63,7 +69,7 @@ export const sections = [
     title: 'About',
     blurb: 'Who I am and what I work with',
     theme: 'code',
-    backdrop: 'code',
+    motif: 'code',
     cards: [
       {
         type: 'feature',
@@ -71,9 +77,9 @@ export const sections = [
         file: 'ABOUT_ME',
         kicker: 'Meet',
         title: 'Pak Him (Ryan) Kwok',
-        subtitle: 'Software engineer · Hong Kong',
+        subtitle: 'Software developer · Edinburgh AI & CS graduate',
         body:
-          'I studied Artificial Intelligence and Computer Science at the University of Edinburgh, then moved into software consulting in Hong Kong. I build with Java and Spring Boot on the backend, React on the frontend, and PyTorch when the problem needs a model.',
+          'I graduated in Artificial Intelligence and Computer Science from the University of Edinburgh, and I am looking for software developer roles. I build with Java and Spring Boot on the backend, React on the frontend, and PyTorch when the problem needs a model.',
         tags: ['Java', 'Spring Boot', 'React', 'PyTorch'],
         media: [{ type: 'image', src: 'media/about-ryan.jpg', alt: 'Ryan at lunch, smiling over a pizza' }],
       },
@@ -155,7 +161,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
     id: 'university',
     title: 'University',
     blurb: 'Four years of AI & CS in Edinburgh',
-    theme: 'violet',
+    theme: 'academic',
+    motif: 'academic',
     cards: [
       {
         type: 'feature',
@@ -206,15 +213,18 @@ SELECT COUNT(*) FROM certs;     -- 3`,
     id: 'work',
     title: 'Work',
     blurb: 'Consulting, research and engineering',
-    theme: 'tangerine',
+    theme: 'career',
+    motif: 'career',
     cards: [
       {
         type: 'feature',
         id: 'guidemy',
+        tab: 'Guidemy',
+        when: 'Now',
         kicker: '07/2026 – Present',
         title: 'Software Engineering Programme',
         subtitle: 'Guidemy Institute of Technology',
-        meta: 'Hong Kong · Full time',
+        meta: 'Full time',
         bullets: [
           'Advanced Java and software engineering mentorship: OOP, SOLID principles, abstraction, inheritance, polymorphism, generics, Optional and the Stream API.',
           'Studied JVM memory management: stack, heap, method area (Metaspace), object references, garbage collection and class loading.',
@@ -228,10 +238,12 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'fdm',
+        tab: 'FDM',
+        when: '2026',
         kicker: '04/2026 – 06/2026',
         title: 'Software Consultant',
         subtitle: 'FDM Group',
-        meta: 'Hong Kong · Full time',
+        meta: 'Full time',
         bullets: [
           'Implemented a Java elevator simulation using OOP, multithreading and TDD, correctly coordinating passenger loading and transportation under predefined operating conditions.',
           'Analysed and maintained a Hong Kong airport traffic dataset in SQL: cleaning and modifying records and running multi-condition queries across flight codes, airlines, times and origin airports.',
@@ -239,7 +251,6 @@ SELECT COUNT(*) FROM certs;     -- 3`,
           'Co-developed an opportunity-matching MVP with HSBC using spec-driven development. It ranked candidates across 8 clean-power ecosystem categories and 15 approved pairings by geography, sector fit and weighted preferences, with an explainable rationale for each recommendation.',
         ],
         tags: ['Java', 'Multithreading', 'TDD', 'SQL', 'Bash', 'Unix', 'Spec-driven development'],
-        stat: { value: '15', label: 'approved pairings ranked' },
         media: [
           { type: 'image', src: 'media/fdm-hsbc-team.jpg', alt: 'The FDM and HSBC team in front of the event banners' },
           {
@@ -255,10 +266,12 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'wsd',
+        tab: 'WSD',
+        when: '2025–26',
         kicker: '11/2025 – 02/2026',
         title: 'Technical Consultant',
         subtitle: 'WSD (formerly WallStreetDocs)',
-        meta: 'Hong Kong · Full time',
+        meta: 'Full time',
         body:
           'Financial technology company providing document, data and workflow automation for structured products and global financial institutions.',
         bullets: [
@@ -269,17 +282,18 @@ SELECT COUNT(*) FROM certs;     -- 3`,
         tags: ['PHP', 'Document automation', 'Requirements', 'Stakeholder management'],
         stat: { value: '2', label: 'Taiwan banking desks supported' },
         media: [
-          { type: 'image', src: 'media/wsd-office.jpg', alt: 'The WSD office in Hong Kong' },
           { type: 'image', src: 'media/wsd-logo.jpg', alt: 'WSD logo', fit: 'contain' },
         ],
       },
       {
         type: 'feature',
         id: 'astri',
+        tab: 'ASTRI',
+        when: '2024',
         kicker: '06/2024 – 08/2024',
         title: 'Summer Intern',
         subtitle: 'ASTRI (Hong Kong Applied Science and Technology Research Institute)',
-        meta: 'Hong Kong · Summer internship',
+        meta: 'Summer internship',
         bullets: [
           'Selected as 1 of 110 interns from 3,000+ applicants for the 2024 Summer Internship Programme, an intake rate under 3.7%.',
           'Contributed to a joint 3D scene-reconstruction demonstration with HKUST, using LiDAR to capture and reconstruct an indoor conference room.',
@@ -302,7 +316,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
     id: 'projects',
     title: 'Projects',
     blurb: 'From vertebrae to strawberries',
-    theme: 'pink',
+    theme: 'vinyl',
+    motif: 'vinyl',
     cards: [
       {
         type: 'toplist',
@@ -414,7 +429,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
     id: 'links',
     title: 'Links',
     blurb: 'Where to find me',
-    theme: 'lime',
+    theme: 'airmail',
+    motif: 'airmail',
     cards: [
       {
         type: 'links',

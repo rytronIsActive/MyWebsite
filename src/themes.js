@@ -9,21 +9,21 @@ export const themes = {
   code: { bg: '#07160E', fg: '#D7FBE4', accent: '#3DFF8B', accent2: '#1F9E57' },
   'code-deep': { bg: '#0D2618', fg: '#E3FFEC', accent: '#7CFFB0', accent2: '#2FC46F' },
 
-  // University: violet
-  violet: { bg: '#4B22E0', fg: '#FFFFFF', accent: '#B9A6FF', accent2: '#2A0E99' },
-  'violet-deep': { bg: '#24107A', fg: '#F1EDFF', accent: '#8F74FF', accent2: '#5B3BF0' },
+  // University: parchment and navy, with gold
+  academic: { bg: '#F3EBDD', fg: '#13213F', accent: '#A47E24', accent2: '#7B1E2B' },
+  'academic-deep': { bg: '#13213F', fg: '#F3EBDD', accent: '#D4AF5A', accent2: '#E9D9B6' },
 
-  // Work: tangerine
-  tangerine: { bg: '#FF6A2B', fg: '#230800', accent: '#FFC4A6', accent2: '#B33200' },
-  'tangerine-deep': { bg: '#8F2600', fg: '#FFF0E8', accent: '#FF8A55', accent2: '#FFC4A6' },
+  // Work: charcoal and signal orange
+  career: { bg: '#15191F', fg: '#F4F1EA', accent: '#FF7A1A', accent2: '#FFC857' },
+  'career-deep': { bg: '#FF7A1A', fg: '#160B03', accent: '#15191F', accent2: '#FFF1E2' },
 
-  // Projects: pink
-  pink: { bg: '#FF6EB4', fg: '#2B0418', accent: '#FFD0E7', accent2: '#B0125E' },
-  'pink-deep': { bg: '#8C0C4B', fg: '#FFEFF7', accent: '#FF7DBE', accent2: '#FFC2E0' },
+  // Projects: midnight plum and hot pink
+  vinyl: { bg: '#24082F', fg: '#FDEBF4', accent: '#FF4F9A', accent2: '#FFB86B' },
+  'vinyl-deep': { bg: '#FF4F9A', fg: '#24082F', accent: '#24082F', accent2: '#FFE3EF' },
 
-  // Links: lime
-  lime: { bg: '#D9FF43', fg: '#152300', accent: '#8BC400', accent2: '#4A6B00' },
-  'lime-deep': { bg: '#2E4200', fg: '#F3FFD0', accent: '#B6F000', accent2: '#D9FF43' },
+  // Links: airmail blue and red
+  airmail: { bg: '#E3EDFF', fg: '#0B2A6F', accent: '#E63946', accent2: '#1D4ED8' },
+  'airmail-deep': { bg: '#0B2A6F', fg: '#E3EDFF', accent: '#FF5A66', accent2: '#7FA7FF' },
 };
 
 // The theme a card is drawn in: a card may name its own, otherwise it takes
