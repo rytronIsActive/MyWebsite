@@ -4,20 +4,16 @@ import { useCountUp } from '../hooks/useCountUp.js';
 import { DownloadIcon, ExternalIcon } from './Icons.jsx';
 import { CodePanel } from './CodeBackdrop.jsx';
 import { MotifArt } from './Motifs.jsx';
-import { Shapes } from './Shapes.jsx';
 import { Visual } from './Visual.jsx';
 import { pop, rise } from './variants.js';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 function Head({ card, headingId, motif, index }) {
-  // Projects read like an album: every card after the playlist is a numbered track.
-  const track = motif === 'vinyl' && index > 0 ? `Track ${String(index).padStart(2, '0')}` : null;
   return (
     <>
       {card.kicker && (
         <motion.p variants={rise} className="kicker">
-          {track && <span className="kicker__track">{track}</span>}
           {card.kicker}
         </motion.p>
       )}
@@ -54,7 +50,7 @@ function Tags({ tags, onTag }) {
 }
 
 function FeatureCard({ card, headingId, variant, onTag, motif, index }) {
-  const hasVisual = Boolean(card.media?.length || card.stat);
+  const hasVisual = Boolean(card.media?.length || card.art || card.stat);
   return (
     <div className={`feature${hasVisual ? '' : ' feature--text'}`}>
       <div className="feature__head">
@@ -62,7 +58,7 @@ function FeatureCard({ card, headingId, variant, onTag, motif, index }) {
       </div>
       {hasVisual && (
         <motion.div variants={pop} className="feature__visual">
-          <Visual card={card} variant={variant} motif={motif} />
+          <Visual card={card} variant={variant} />
         </motion.div>
       )}
       <div className="feature__body">
@@ -99,11 +95,8 @@ function Art({ variant, card, motif }) {
       </motion.div>
     );
   }
-  return (
-    <motion.div variants={pop} className="split__art">
-      <Shapes variant={variant} kind="art" />
-    </motion.div>
-  );
+  // No decoration otherwise: random shapes were dropped on purpose.
+  return null;
 }
 
 function TopListCard({ card, headingId, variant, motif, index }) {

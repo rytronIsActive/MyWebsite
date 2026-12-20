@@ -3,8 +3,8 @@
 My resume as a run of story cards: bold colour, big numbers, photos and a
 "top 5" or two, loosely inspired by end-of-year music recaps. Each section has
 its own colour and design: About is a code editor, University an academic
-page with a seal, Work a career timeline with taped-on photos and Projects a
-record album.
+page with a seal, Work a career timeline with taped-on photos and each project
+has its own illustration (an X-ray, a shop page, a sneaker and so on).
 
 **Live site:** https://rytronisactive.github.io/MyWebsite/ (once GitHub Pages is on, see below)
 

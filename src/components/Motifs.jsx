@@ -23,15 +23,6 @@ export function Seal({ className = '', text = 'UNIVERSITY OF EDINBURGH · AI & C
   );
 }
 
-// Projects: a record, grooves and a label.
-export function Vinyl({ className = '' }) {
-  return (
-    <span className={`vinyl ${className}`} aria-hidden="true">
-      <span className="vinyl__label" />
-    </span>
-  );
-}
-
 // Work: the career timeline under the header, one stop per card.
 export function Timeline({ cards, current, onSelect }) {
   return (
@@ -57,7 +48,6 @@ export function Timeline({ cards, current, onSelect }) {
 // Small decoration for a section's tile on the menu.
 export function TileArt({ motif }) {
   if (motif === 'academic') return <Seal className="tile-art tile-art--seal" />;
-  if (motif === 'vinyl') return <Vinyl className="tile-art tile-art--vinyl" />;
   if (motif === 'career') {
     return (
       <span className="tile-art tile-art--career" aria-hidden="true">
@@ -74,6 +64,5 @@ export function TileArt({ motif }) {
 // The decoration that replaces the sticker row on list cards.
 export function MotifArt({ motif }) {
   if (motif === 'academic') return <Seal className="motif-art" />;
-  if (motif === 'vinyl') return <Vinyl className="motif-art motif-art--vinyl" />;
   return null;
 }

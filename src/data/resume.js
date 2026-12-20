@@ -12,13 +12,16 @@
  *   links    the final card: links, CV download and a contact card
  *
  * Colours: each section sets one `theme` (see src/themes.js: code, academic,
- * career, vinyl, lime) and its cards alternate between that colour's main
+ * career, projects, lime) and its cards alternate between that colour's main
  * and deep tones. A card can still set its own `theme` to override this.
  * Each section also sets a `motif`, its design:
  *   academic  University: serif type, a framed page, a round seal
  *   career    Work: a career timeline in the header (each card's `tab` and
  *             `when`), photos taped on like a pinboard
- *   vinyl     Projects: each project is a track, posters become record sleeves
+ * Projects have no section motif: each project card sets its own `theme` and
+ * an `art` illustration (src/components/ProjectArt.jsx: xray, shop, shoe,
+ * heart, thermal, berries) shown with its stat.
+ * A card can also set `design` for a one-off look (University: tartan, sandstone).
  * The About section is styled as a code editor (`motif: 'code'`): each card
  * names a `file` in UPPER_SNAKE_CASE (shown as an editor tab) and can show a short `code` panel.
  *
@@ -166,6 +169,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'edinburgh',
+        theme: 'tartan',
+        design: 'tartan',
         kicker: '2021 – 2025',
         title: 'The University of Edinburgh',
         subtitle: 'BSc (Hons) Artificial Intelligence and Computer Science',
@@ -198,6 +203,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'toplist',
         id: 'courses',
+        theme: 'sandstone',
+        design: 'sandstone',
         kicker: 'Selected courses',
         title: 'Courses that stuck',
         items: [
@@ -314,14 +321,13 @@ SELECT COUNT(*) FROM certs;     -- 3`,
     id: 'projects',
     title: 'Projects',
     blurb: 'From vertebrae to strawberries',
-    theme: 'vinyl',
-    motif: 'vinyl',
+    theme: 'projects',
     cards: [
       {
         type: 'toplist',
         id: 'top-projects',
         kicker: 'Top projects',
-        title: 'Six projects, one playlist',
+        title: 'Six things I built',
         items: [
           { name: 'Lumbosacral Radiograph', note: 'YOLOv8 segmentation' },
           { name: 'Eazy Store', note: 'React e-commerce storefront' },
@@ -334,6 +340,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'radiograph',
+        theme: 'xray',
+        art: 'xray',
         kicker: 'Medical imaging',
         title: 'Lumbosacral Radiograph Project',
         bullets: [
@@ -348,6 +356,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'eazy-store',
+        theme: 'shop',
+        art: 'shop',
         kicker: 'Web',
         title: 'Eazy Store',
         bullets: [
@@ -363,6 +373,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'shoe-vendor',
+        theme: 'shoe',
+        art: 'shoe',
         kicker: 'LLM',
         title: 'AI Shoe Vendor',
         bullets: [
@@ -377,6 +389,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'projectx',
+        theme: 'heart',
+        art: 'heart',
         kicker: 'Healthcare AI · 2nd place',
         title: 'ProjectX: Multimodal Cardiac Diagnosis',
         bullets: [
@@ -393,6 +407,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'occupancy',
+        theme: 'thermal',
+        art: 'thermal',
         kicker: 'Autonomous driving',
         title: 'Robust 3D Occupancy Perception',
         bullets: [
@@ -409,6 +425,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'gaiabot',
+        theme: 'berries',
+        art: 'berries',
         kicker: 'Robotics',
         title: 'GaiaBot: Strawberry-Harvesting Robot',
         bullets: [
