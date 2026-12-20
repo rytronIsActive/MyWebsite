@@ -12,7 +12,7 @@
  *   links    the final card: links, CV download and a contact card
  *
  * Colours: each section sets one `theme` (see src/themes.js: code, academic,
- * career, projects, ocean) and its cards alternate between that colour's main
+ * career, projects, lime) and its cards alternate between that colour's main
  * and deep tones. A card can still set its own `theme` to override this.
  * Each section also sets a `motif`, its design:
  *   academic  University: serif type, a framed page, a round seal
@@ -445,7 +445,7 @@ SELECT COUNT(*) FROM certs;     -- 3`,
     id: 'links',
     title: 'Links',
     blurb: 'Where to find me',
-    theme: 'ocean',
+    theme: 'lime',
     cards: [
       {
         type: 'links',
