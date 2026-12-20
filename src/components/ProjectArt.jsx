@@ -160,7 +160,7 @@ function Heart() {
   );
 }
 
-// Robust 3D occupancy: a LiDAR sweep around the car, with 3D boxes on what it found.
+// Robust 3D occupancy: a LiDAR point cloud with 3D boxes on what it found.
 const TURBO = ['#30123b', '#4662d7', '#36aaf9', '#1ae4b6', '#72fe5e', '#c8ef34', '#faba39', '#f66b19', '#ca2a04'];
 
 function lidarPoints() {
@@ -219,10 +219,6 @@ function Lidar() {
       <Box3D x={60} y={150} w={50} h={30} dx={10} dy={8} label="car" color="#a3e635" />
       <Box3D x={172} y={116} w={42} h={24} dx={8} dy={6} label="car" color="#a3e635" />
       <Box3D x={232} y={188} w={22} h={36} dx={6} dy={5} label="pedestrian" color="#22d3ee" />
-      {/* ego vehicle and sensor */}
-      <rect x="138" y="226" width="24" height="40" rx="6" fill="#e2e8f0" />
-      <circle cx="150" cy="236" r="4" fill="#22d3ee" />
-      <circle className="lidar__sweep" cx="150" cy="236" r="40" fill="none" stroke="#22d3ee" strokeWidth="1.5" />
       <text x="14" y="26" className="lidar__tag">
         LiDAR ground truth · occupancy
       </text>
