@@ -20,7 +20,7 @@
  *             `when`), photos taped on like a pinboard
  * Projects have no section motif: each project card sets its own `theme` and
  * an `art` illustration (src/components/ProjectArt.jsx: xray, shop, shoe,
- * heart, thermal, berries) shown with its stat.
+ * heart, lidar, berries) shown with its stat.
  * A card can also set `design` for a one-off look (University: tartan, sandstone).
  * The About section is styled as a code editor (`motif: 'code'`): each card
  * names a `file` in UPPER_SNAKE_CASE (shown as an editor tab) and can show a short `code` panel.
@@ -407,8 +407,8 @@ SELECT COUNT(*) FROM certs;     -- 3`,
       {
         type: 'feature',
         id: 'occupancy',
-        theme: 'thermal',
-        art: 'thermal',
+        theme: 'lidar',
+        art: 'lidar',
         kicker: 'Autonomous driving',
         title: 'Robust 3D Occupancy Perception',
         bullets: [

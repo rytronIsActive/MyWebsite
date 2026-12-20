@@ -27,8 +27,8 @@ export const themes = {
   xray: { bg: '#060B14', fg: '#DCEBFF', accent: '#7FC8FF', accent2: '#38BDF8' },
   shop: { bg: '#EAEDED', fg: '#0F1111', accent: '#FF9900', accent2: '#131921' },
   shoe: { bg: '#FFE8D6', fg: '#2A1406', accent: '#FF5A1F', accent2: '#1D3557' },
-  heart: { bg: '#2A0A12', fg: '#FFE9EC', accent: '#FF3B5C', accent2: '#FFB3C0' },
-  thermal: { bg: '#140A24', fg: '#FFF1E6', accent: '#FF7A00', accent2: '#FCD34D' },
+  heart: { bg: '#FDE8EC', fg: '#3A0A16', accent: '#D7263D', accent2: '#F7A1AF' },
+  lidar: { bg: '#070B14', fg: '#E6F1FF', accent: '#A3E635', accent2: '#22D3EE' },
   berries: { bg: '#F1F8EC', fg: '#173A12', accent: '#E63946', accent2: '#2D6A4F' },
 
   // Links: lime

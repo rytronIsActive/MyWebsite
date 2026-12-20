@@ -135,88 +135,96 @@ function Shoe() {
   );
 }
 
-// ProjectX: heart-sound waveform and its spectrogram.
+// ProjectX: an ECG trace on cardiogram paper.
 function Heart() {
-  // Two bursts per beat: S1 (louder) and S2.
-  let d = 'M0 60';
-  for (let beat = 0; beat < 3; beat += 1) {
-    const x0 = beat * 100;
-    d += ` L${x0 + 8} 60`;
-    for (let k = 0; k < 8; k += 1) d += ` L${x0 + 10 + k * 2} ${k % 2 ? 60 + 34 - k * 4 : 60 - 34 + k * 4}`;
-    d += ` L${x0 + 44} 60`;
-    for (let k = 0; k < 6; k += 1) d += ` L${x0 + 46 + k * 2} ${k % 2 ? 60 + 20 - k * 3 : 60 - 20 + k * 3}`;
-    d += ` L${x0 + 100} 60`;
-  }
+  // One beat: flat, P wave, Q dip, R spike, S dip, flat, T wave, flat.
+  const beat = (x) =>
+    `L${x + 14} 100 Q${x + 20} 88 ${x + 26} 100 L${x + 34} 100 L${x + 37} 108 L${x + 42} 30 L${x + 47} 122 L${x + 51} 100 L${x + 62} 100 Q${x + 72} 80 ${x + 82} 100 L${x + 100} 100`;
+  let d = 'M0 100';
+  for (let i = 0; i < 3; i += 1) d += ` ${beat(i * 100)}`;
   return (
-    <div className="heart" aria-hidden="true">
-      <div className="heart__head">
-        <span className="heart__dot" />
-        <span>Heart sound · 1,000 Hz</span>
-      </div>
-      <svg className="heart__wave" viewBox="0 0 300 120" preserveAspectRatio="none">
-        <path d={d} fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinejoin="round" />
-        <text x="12" y="16" className="heart__tag">
-          S1
-        </text>
-        <text x="46" y="16" className="heart__tag">
-          S2
-        </text>
-      </svg>
-      <div className="heart__spec">
-        {Array.from({ length: 48 }, (_, i) => {
-          const beatPos = i % 16;
-          const level = beatPos < 3 ? 0.95 : beatPos >= 5 && beatPos < 7 ? 0.65 : 0.12 + ((i * 7) % 5) / 30;
-          return <i key={i} style={{ '--l': level }} />;
-        })}
-      </div>
-      <div className="heart__axis">
-        <span>CNN + Bi-LSTM</span>
-        <span>hypernetwork</span>
-      </div>
-    </div>
+    <svg className="ecg" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="ecg-small" width="6" height="6" patternUnits="userSpaceOnUse">
+          <path d="M6 0 H0 V6" fill="none" stroke="#f4a7b3" strokeWidth="0.5" />
+        </pattern>
+        <pattern id="ecg-big" width="30" height="30" patternUnits="userSpaceOnUse">
+          <rect width="30" height="30" fill="url(#ecg-small)" />
+          <path d="M30 0 H0 V30" fill="none" stroke="#e86a80" strokeWidth="1" />
+        </pattern>
+      </defs>
+      <rect width="300" height="200" fill="#fff5f6" />
+      <rect width="300" height="200" fill="url(#ecg-big)" />
+      <path className="ecg__trace" d={d} fill="none" stroke="#1c0a10" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
   );
 }
 
-// Robust 3D occupancy: a thermal-style road view with occupied voxels.
-function Thermal() {
-  const voxels = [];
-  for (let row = 0; row < 5; row += 1) {
-    const y = 150 + row * 30;
-    const size = 10 + row * 6;
-    const spread = 40 + row * 34;
-    for (let k = 0; k < 2 + (row % 2); k += 1) {
-      voxels.push({ x: 150 - spread - size - k * (size + 3), y: y - k * 4, size });
-      voxels.push({ x: 150 + spread + k * (size + 3), y: y - k * 4, size });
+// Robust 3D occupancy: a LiDAR sweep around the car, with 3D boxes on what it found.
+const TURBO = ['#30123b', '#4662d7', '#36aaf9', '#1ae4b6', '#72fe5e', '#c8ef34', '#faba39', '#f66b19', '#ca2a04'];
+
+function lidarPoints() {
+  const pts = [];
+  let seed = 7;
+  const rand = () => {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+  // rings on the ground, seen from above and behind (perspective squash)
+  for (let ring = 1; ring <= 9; ring += 1) {
+    const r = ring * 17;
+    const n = 26 + ring * 7;
+    for (let k = 0; k < n; k += 1) {
+      const a = (k / n) * Math.PI * 2 + rand() * 0.05;
+      const x = 150 + Math.cos(a) * r * 1.5;
+      const y = 236 + Math.sin(a) * r * 0.55;
+      if (y < 40 || x < 4 || x > 296) continue;
+      pts.push({ x, y, c: TURBO[Math.min(8, ring - 1)] });
     }
   }
+  // returns off objects: dense clusters
+  const cluster = (cx, cy, w, h, n) => {
+    for (let k = 0; k < n; k += 1) pts.push({ x: cx + rand() * w, y: cy + rand() * h, c: '#f8fafc' });
+  };
+  cluster(64, 150, 44, 26, 70);
+  cluster(176, 116, 36, 20, 55);
+  cluster(236, 190, 16, 30, 30);
+  return pts;
+}
+
+const LIDAR = lidarPoints();
+
+function Box3D({ x, y, w, h, dx, dy, label, color }) {
+  const back = `M${x + dx} ${y - dy} h${w} v${h} h${-w} Z`;
+  const front = `M${x} ${y} h${w} v${h} h${-w} Z`;
+  const edges = `M${x} ${y} l${dx} ${-dy} M${x + w} ${y} l${dx} ${-dy} M${x + w} ${y + h} l${dx} ${-dy} M${x} ${y + h} l${dx} ${-dy}`;
   return (
-    <svg className="thermal" viewBox="0 0 300 330" aria-hidden="true">
-      <defs>
-        <linearGradient id="thermal-sky" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#0d0221" />
-          <stop offset="0.35" stopColor="#4b0c6b" />
-          <stop offset="0.6" stopColor="#b6224e" />
-          <stop offset="0.82" stopColor="#f2701e" />
-          <stop offset="1" stopColor="#fcd34d" />
-        </linearGradient>
-      </defs>
-      <rect width="300" height="330" rx="10" fill="url(#thermal-sky)" />
-      <path d="M140 120 L160 120 L290 330 L10 330 Z" fill="#1a0533" opacity="0.55" />
-      {[0, 1, 2, 3, 4].map((i) => (
-        <rect key={i} x={148 - i} y={130 + i * 40} width={4 + i * 2} height={14 + i * 6} fill="#fcd34d" opacity="0.8" />
-      ))}
-      {voxels.map((v, i) => (
-        // eslint-disable-next-line react/no-array-index-key
-        <rect key={i} x={v.x} y={v.y} width={v.size} height={v.size} className="thermal__voxel" />
-      ))}
-      {/* the car ahead, with a 3D box */}
-      <rect x="128" y="168" width="44" height="26" rx="5" fill="#fff4cc" />
-      <path d="M120 160 H180 V202 H120 Z M128 150 H188 V192 M180 160 L188 150 M120 160 L128 150 M180 202 L188 192" fill="none" stroke="#38bdf8" strokeWidth="2" />
-      <text x="120" y="144" className="thermal__tag">
-        car
+    <g className="lidar__box" stroke={color}>
+      <path d={`${back} ${front} ${edges}`} />
+      <text x={x} y={y - dy - 5} fill={color}>
+        {label}
       </text>
-      <text x="14" y="26" className="thermal__tag">
-        thermal-like · red channel
+    </g>
+  );
+}
+
+function Lidar() {
+  return (
+    <svg className="lidar" viewBox="0 0 300 330" aria-hidden="true">
+      <rect width="300" height="330" rx="10" fill="#05070d" />
+      {LIDAR.map((p, i) => (
+        // eslint-disable-next-line react/no-array-index-key
+        <circle key={i} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="1.5" fill={p.c} />
+      ))}
+      <Box3D x={60} y={150} w={50} h={30} dx={10} dy={8} label="car" color="#a3e635" />
+      <Box3D x={172} y={116} w={42} h={24} dx={8} dy={6} label="car" color="#a3e635" />
+      <Box3D x={232} y={188} w={22} h={36} dx={6} dy={5} label="pedestrian" color="#22d3ee" />
+      {/* ego vehicle and sensor */}
+      <rect x="138" y="226" width="24" height="40" rx="6" fill="#e2e8f0" />
+      <circle cx="150" cy="236" r="4" fill="#22d3ee" />
+      <circle className="lidar__sweep" cx="150" cy="236" r="40" fill="none" stroke="#22d3ee" strokeWidth="1.5" />
+      <text x="14" y="26" className="lidar__tag">
+        LiDAR ground truth · occupancy
       </text>
     </svg>
   );
@@ -271,7 +279,7 @@ function Berries() {
   );
 }
 
-const ARTS = { xray: XRay, shop: Shop, shoe: Shoe, heart: Heart, thermal: Thermal, berries: Berries };
+const ARTS = { xray: XRay, shop: Shop, shoe: Shoe, heart: Heart, lidar: Lidar, berries: Berries };
 
 export function ProjectArt({ kind, stat }) {
   const Art = ARTS[kind];

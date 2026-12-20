@@ -1910,7 +1910,6 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   .xray__scan,
-  .heart__dot,
   .seal__spin {
     animation: none !important;
   }
@@ -2199,93 +2198,55 @@ p {
   font-size: 0.72rem;
 }
 
-/* Heart */
+/* Heart: cardiogram */
 .art-panel--heart .art-panel__art {
-  align-content: start;
-  gap: 12px;
-  padding: 18px;
-  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
-  background: #14040a;
+  border: 2px solid #e86a80;
+  border-radius: 6px;
 }
 
-.heart__head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  opacity: 0.85;
-}
-
-.heart__dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: beat 0.9s ease-in-out infinite;
-}
-
-@keyframes beat {
-  0%, 100% { transform: scale(1); }
-  20% { transform: scale(1.5); }
-}
-
-.heart__wave {
+.ecg {
   width: 100%;
-  height: 120px;
+  height: 100%;
+  min-height: 260px;
 }
 
-.heart__wave path {
-  stroke-dasharray: 900;
-  animation: trace 3.2s linear infinite;
+.ecg__trace {
+  stroke-dasharray: 700;
+  animation: trace 3.6s linear infinite;
 }
 
 @keyframes trace {
-  from { stroke-dashoffset: 900; }
+  from { stroke-dashoffset: 700; }
   to { stroke-dashoffset: 0; }
 }
 
-.heart__tag {
-  fill: var(--accent2);
+/* LiDAR */
+.lidar__box path {
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.lidar__box text {
+  stroke: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.lidar__tag {
+  fill: #94a3b8;
   font-family: var(--font-mono);
   font-size: 11px;
 }
 
-.heart__spec {
-  display: grid;
-  grid-template-columns: repeat(48, 1fr);
-  align-items: end;
-  gap: 2px;
-  height: 90px;
+.lidar__sweep {
+  transform-origin: 150px 236px;
+  animation: sweep 2.6s ease-out infinite;
 }
 
-.heart__spec i {
-  height: calc(var(--l) * 100%);
-  border-radius: 2px 2px 0 0;
-  background: linear-gradient(to top, #7a0b25, var(--accent) 60%, #ffd1da);
-  opacity: calc(0.35 + var(--l) * 0.65);
-}
-
-.heart__axis {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  opacity: 0.7;
-}
-
-/* Thermal */
-.thermal__voxel {
-  fill: #fcd34d;
-  fill-opacity: 0.35;
-  stroke: #fff4cc;
-  stroke-width: 1.2;
-}
-
-.thermal__tag {
-  fill: #fff4cc;
-  font-family: var(--font-mono);
-  font-size: 12px;
+@keyframes sweep {
+  from { transform: scale(0.2); opacity: 0.9; }
+  to { transform: scale(3.6); opacity: 0; }
 }
 
 /* Berries */
@@ -2308,8 +2269,7 @@ p {
 .berries__box--peduncle text { fill: #1d4ed8; }
 
 .story--art-berries .kicker,
-.story--art-heart .kicker,
-.story--art-thermal .kicker {
+.story--art-lidar .kicker {
   font-family: var(--font-mono);
 }
 
@@ -2411,7 +2371,8 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heart__wave path,
+  .ecg__trace,
+  .lidar__sweep,
   .shoe__img {
     animation: none !important;
   }
