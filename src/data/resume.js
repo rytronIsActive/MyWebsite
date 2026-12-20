@@ -444,15 +444,15 @@ SELECT COUNT(*) FROM certs;     -- 3`,
   {
     id: 'links',
     title: 'Links',
-    blurb: 'Where to find me',
+    blurb: 'Contact info and social links',
     theme: 'lime',
     cards: [
       {
         type: 'links',
         id: 'links',
         kicker: 'Say hello',
-        title: "Let's talk.",
-        body: 'Thanks for reading. Here is where to find me.',
+        title: "Contact me",
+        body: 'Thanks for reading. Let\'s connect.',
       },
     ],
   },
