@@ -110,7 +110,14 @@ export function Story({ position, direction, goTo, goHome, searchTag }) {
 
   return (
     <div
-      className={`screen story${section.motif ? ` story--${section.motif}` : ''}`}
+      className={[
+        'screen story',
+        section.motif && `story--${section.motif}`,
+        card.design && `story--design-${card.design}`,
+        card.art && `story--art-${card.art}`,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       style={themeVars(cardTheme(section, c))}
     >
       {section.motif === 'code' && (

@@ -17,9 +17,19 @@ export const themes = {
   career: { bg: '#2340D8', fg: '#FFFFFF', accent: '#FFD23F', accent2: '#FFE58A' },
   'career-deep': { bg: '#FFD23F', fg: '#101A4D', accent: '#2340D8', accent2: '#FFFFFF' },
 
-  // Projects: midnight plum and hot pink
-  vinyl: { bg: '#24082F', fg: '#FDEBF4', accent: '#FF4F9A', accent2: '#FFB86B' },
-  'vinyl-deep': { bg: '#FF4F9A', fg: '#24082F', accent: '#24082F', accent2: '#FFE3EF' },
+  // University one-offs: a tartan card and an Edinburgh sandstone card
+  tartan: { bg: '#123524', fg: '#F6EEDC', accent: '#C8102E', accent2: '#E3B23C' },
+  sandstone: { bg: '#C8AD86', fg: '#2A1E12', accent: '#6B4A2B', accent2: '#3F4650' },
+
+  // Projects: the list card, then one theme per project
+  projects: { bg: '#24082F', fg: '#FDEBF4', accent: '#FF4F9A', accent2: '#FFB86B' },
+  'projects-deep': { bg: '#3A0D4A', fg: '#FDEBF4', accent: '#FF4F9A', accent2: '#FFB86B' },
+  xray: { bg: '#060B14', fg: '#DCEBFF', accent: '#7FC8FF', accent2: '#38BDF8' },
+  shop: { bg: '#EAEDED', fg: '#0F1111', accent: '#FF9900', accent2: '#131921' },
+  shoe: { bg: '#FFE8D6', fg: '#2A1406', accent: '#FF5A1F', accent2: '#1D3557' },
+  heart: { bg: '#FDE8EC', fg: '#3A0A16', accent: '#D7263D', accent2: '#F7A1AF' },
+  lidar: { bg: '#070B14', fg: '#E6F1FF', accent: '#A3E635', accent2: '#22D3EE' },
+  berries: { bg: '#F1F8EC', fg: '#173A12', accent: '#E63946', accent2: '#2D6A4F' },
 
   // Links: lime
   lime: { bg: '#D9FF43', fg: '#152300', accent: '#8BC400', accent2: '#4A6B00' },
