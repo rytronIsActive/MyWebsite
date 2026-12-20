@@ -31,9 +31,9 @@ export const themes = {
   lidar: { bg: '#070B14', fg: '#E6F1FF', accent: '#A3E635', accent2: '#22D3EE' },
   berries: { bg: '#F1F8EC', fg: '#173A12', accent: '#E63946', accent2: '#2D6A4F' },
 
-  // Links: coral
-  coral: { bg: '#FF6F59', fg: '#1F0A06', accent: '#FFE1D9', accent2: '#7A1E10' },
-  'coral-deep': { bg: '#7A1E10', fg: '#FFE9E3', accent: '#FF6F59', accent2: '#FFE1D9' },
+  // Links: bright ocean blue
+  ocean: { bg: '#14A9E8', fg: '#03263B', accent: '#E0F6FF', accent2: '#03537A' },
+  'ocean-deep': { bg: '#03537A', fg: '#E0F6FF', accent: '#14A9E8', accent2: '#E0F6FF' },
 };
 
 // The theme a card is drawn in: a card may name its own, otherwise it takes
